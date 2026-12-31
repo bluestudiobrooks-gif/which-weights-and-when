@@ -11,6 +11,8 @@ This repository contains the program, the experiments, the results and the sourc
 
 The PDF is in [`paper/which_weights_and_when.pdf`](paper/which_weights_and_when.pdf). It has not been peer reviewed.
 
+**En español:** [ejemplo práctico, paso a paso](examples/ejemplo_practico.md): tu Mac lee un texto con tu voz.
+
 It is an independent project. It is not affiliated with OpenBMB, the authors of VoxCPM2. An
 [earlier project](https://github.com/suryxnshsingh/voxcpm2-lora-adapters) adapts the same model on
 a Mac with 24 GB, with the official trainer and 32-bit weights.
@@ -19,7 +21,7 @@ a Mac with 24 GB, with the official trainer and 32-bit weights.
 
 | Weights | When they are used | What is done with them |
 |---|---|---|
-| Audio codec, local encoder, text embedding (454 M) | Only to prepare the inputs | Run once on the CPU. Their outputs are saved and they are never loaded again |
+| Audio codec, local encoder, text embedding (454 M) | Only to prepare the inputs | Run once on the CPU. Their outputs are saved, and training never loads them |
 | Language model, residual model, diffusion decoder (1,911 M) | In every step, never changed | Kept in 8 bits. One matrix at a time is expanded to 16 bits, used and forgotten |
 | Projections, norms and biases (19 M) | In every step, never changed | Kept in bf16 |
 | LoRA (18 M) | In every step, and trained | Kept in 32 bits, with their gradients and optimizer state |
@@ -36,21 +38,36 @@ Three more decisions complete it:
 
 ## Install
 
-Python 3.12 and about 5 GB of disk for the model.
+An Apple computer with an M1 or later, macOS 14 or later and Python 3.12. The libraries are a
+download of about 400 MB:
 
 ```bash
+git clone https://github.com/bluestudiobrooks-gif/which-weights-and-when
+cd which-weights-and-when
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+Before you download the model, ask whether your computer can train it. The answer takes a few seconds:
+
+```bash
+python -m lowmem_lora.fits
+```
+
+If it can, download the model, about 5 GB:
+
+```bash
 hf download openbmb/VoxCPM2 --revision 7936080b41163874f38610f46f438e2c0757f9fd --local-dir VoxCPM2
 ```
 
 ## Train
 
 1. Describe your recordings in a manifest, one JSON object per line. See
-   [`examples/manifest.example.jsonl`](examples/manifest.example.jsonl). Leave some of them out of
+   [`examples/manifest.example.jsonl`](examples/manifest.example.jsonl). Each one lasts up to 30
+   seconds; ours lasted between 2 and 19. Leave some of them out of
    training (`"held_out": true`), from every session you record.
-2. Prepare the inputs. This is the only step that uses the frozen front-end:
+2. Prepare the inputs. This step runs the frozen front-end, so that training does not have to load it:
 
    ```bash
    python -m lowmem_lora.frontend VoxCPM2 my_voice/manifest.jsonl my_voice/cache.pt
@@ -65,7 +82,26 @@ hf download openbmb/VoxCPM2 --revision 7936080b41163874f38610f46f438e2c0757f9fd 
    `--train residual_lm,feat_decoder` trains only two of the three blocks and needs less memory.
    The decision to stop speaking then stays as in the released model. `--storage int8-retained`
    uses the ordinary matrix product: with recomputation it needs about the same memory and is faster.
-4. Speak with the official package, which reads the result directly:
+4. Speak. Each line of `script.txt` is a passage, and each passage is said eight times. Listen to
+   the takes and keep the best one of each:
+
+   ```bash
+   python -m lowmem_lora.speak VoxCPM2 runs/first script.txt takes --takes 8
+   ```
+
+   The process needed 3.8 GiB, 2.8 of them on the GPU, and about a second and a half to two
+   seconds for each second of sound, with four takes at a time
+   ([`results/speaking.json`](results/speaking.json)). The algorithm is that of the official
+   package: in 32 bits and with the same random numbers it gives the same result, which
+   `tests/test_speak.py` checks on a small network. Here the weights are kept in 8 and 16 bits, so
+   the takes are not exactly those. Repeat the command to get other takes.
+
+   Without training, `none` in the place of `runs/first` and `--reference recording.wav` make the
+   released model imitate one recording. If that is enough for you, there are other light versions
+   for Apple computers, such as [mlx-audio](https://github.com/Blaizzy/mlx-audio), which we have not tried.
+
+   The official package reads the result of the training as well. On the CPU of the same computer
+   it needed 10.5 GiB:
 
    ```python
    from voxcpm import VoxCPM
@@ -116,9 +152,11 @@ the recordings are private.
 ## The limits on another computer
 
 The limits are fractions of the memory recommended for the GPU, which you can read with
-`torch.mps.recommended_max_memory()`. `lowmem_lora/train.py` sets 0.15 and 0.45, meant for 16 GB.
-To change them, set `PYTORCH_MPS_LOW_WATERMARK_RATIO` and `PYTORCH_MPS_HIGH_WATERMARK_RATIO` before
-Python starts. `torch.mps.set_per_process_memory_fraction` changes only the high one.
+`torch.mps.recommended_max_memory()`. `lowmem_lora/limits.py` sets 0.15 and 0.45, measured on
+16 GB, or 0.25 and 0.80 on a computer with less than 12 GB. We have not used one: we tried those
+two on 16 GB, scaled to give the same limits in bytes as on 8. To change them, set
+`PYTORCH_MPS_LOW_WATERMARK_RATIO` and `PYTORCH_MPS_HIGH_WATERMARK_RATIO` before Python starts.
+`torch.mps.set_per_process_memory_fraction` changes only the high one.
 
 ## Limitations
 

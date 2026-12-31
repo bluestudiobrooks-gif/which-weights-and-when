@@ -91,6 +91,16 @@ class TrainableVoxCPM2(nn.Module):
                 yield f"{block}.{i}", layer
 
 
+def require_model(model_dir: str | Path, files=("config.json", "model.safetensors", "audiovae.pth")) -> None:
+    """Stop with a clear message if the model is not there, or only a part of it."""
+    missing = [f for f in files if not (Path(model_dir) / f).is_file()]
+    if missing:
+        raise SystemExit(
+            f"{model_dir}: the model is not here, or its download was interrupted ({', '.join(missing)} missing). "
+            "Go to the folder that contains it, or repeat the command that downloads it."
+        )
+
+
 def read_config(model_dir: str | Path) -> VoxCPMConfig:
     config = json.loads((Path(model_dir) / "config.json").read_text(encoding="utf-8"))
     return VoxCPMConfig.model_validate(config)
@@ -141,13 +151,16 @@ def build(
     read,
     device: str,
     *,
-    storage: str = "int8",
+    storage: str | dict = "int8",
     rank: int = 32,
     alpha: float = 32.0,
     train_blocks=BLOCKS,
     rope_positions: int = 4096,
 ) -> tuple[TrainableVoxCPM2, dict[str, nn.Parameter]]:
-    """Create the network on `device`.  Returns it with its trainable parameters by name."""
+    """Create the network on `device`.  Returns it with its trainable parameters by name.
+
+    storage  one of `quant.STORAGE_MODES`, or a dictionary with one for each block
+    """
     with torch.device("meta"):
         model = TrainableVoxCPM2(config)
     trainable: dict[str, nn.Parameter] = {}
@@ -165,7 +178,7 @@ def build(
                 bias,
                 rank=rank if leaf in LORA_TARGETS and block in train_blocks else 0,
                 alpha=alpha,
-                storage=storage,
+                storage=storage if isinstance(storage, str) else storage[block],
                 device=device,
             )
             del weight, bias

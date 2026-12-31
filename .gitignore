@@ -4,6 +4,8 @@
 *.m4a
 *.flac
 *.ogg
+*.aac
+*.caf
 *.pt
 *.pth
 *.npz
@@ -12,6 +14,8 @@
 manifest*.jsonl
 !examples/manifest.example.jsonl
 runs/
+my_voice/
+VoxCPM2/
 
 __pycache__/
 *.pyc

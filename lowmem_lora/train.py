@@ -13,22 +13,19 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import random
 import time
 from pathlib import Path
 
-# Apple GPUs, as fractions of the memory recommended for the GPU (11.84 GiB on a 16 GB Mac mini).
-# Low: below the frozen weights, so that the allocator stops taking blocks of 1 GiB.
-# High: fail with an error, instead of filling the swap, if the job outgrows its share.
-os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.15")
-os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.45")
+from .limits import set_limits
+
+set_limits()
 
 import torch
 from safetensors.torch import save_file
 
 from .frontend import load_cache
-from .network import BLOCKS, CheckpointReader, build, manage_layers, read_config
+from .network import BLOCKS, CheckpointReader, build, manage_layers, read_config, require_model
 from .objective import losses
 
 
@@ -229,6 +226,9 @@ def main(argv=None) -> None:
     a = parse_arguments(argv)
     random.seed(a.seed)
     torch.manual_seed(a.seed)
+    require_model(a.model_dir, ("config.json", "model.safetensors"))  # the codec has already done its work
+    if not Path(a.cache).is_file():
+        raise SystemExit(f"{a.cache}: there is no such file. Prepare the recordings first, with python -m lowmem_lora.frontend")
     marks, recordings = load_cache(a.cache)
     began = time.perf_counter()
     model, trainable = load_model(a)

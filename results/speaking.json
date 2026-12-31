@@ -1,0 +1,66 @@
+{
+ "about": "Memory and time of `python -m lowmem_lora.speak` on a Mac mini M4 with 16 GB, macOS 27, PyTorch 2.9.1, 2026-12-31. The computer was also doing other work, and the times change with it. No recording or text is included.",
+ "columns": {
+  "gpu_gib": "memory reserved by PyTorch on the GPU at the end",
+  "process_gib": "peak memory footprint of the whole process, from /usr/bin/time -l",
+  "load_s": "seconds until it is ready",
+  "speak_s": "seconds to say all the takes",
+  "audio_s": "seconds of sound produced"
+ },
+ "runs": [
+  {
+   "what": "adapted voice, 4 takes together of a passage of 13 s, going on from a recording",
+   "gpu_gib": 2.75,
+   "process_gib": 3.82,
+   "load_s": 33.4,
+   "speak_s": 103.0,
+   "audio_s": 54.1
+  },
+  {
+   "what": "the same, with the GPU limits in bytes of a computer with 8 GB",
+   "gpu_gib": 2.75,
+   "process_gib": 3.81,
+   "load_s": 20.2,
+   "speak_s": 83.2,
+   "audio_s": 54.1
+  },
+  {
+   "what": "adapted voice, 4 takes together of two short sentences",
+   "process_gib": 3.67,
+   "load_s": 19,
+   "speak_s": 22,
+   "audio_s": 16
+  },
+  {
+   "what": "released voice imitating one recording, 4 takes together of two short sentences",
+   "process_gib": 3.72,
+   "load_s": 20,
+   "speak_s": 20,
+   "audio_s": 13
+  },
+  {
+   "what": "official package 2.0.3 on the CPU, released voice, 1 take of a short sentence",
+   "process_gib": 10.53,
+   "load_s": 40.5,
+   "speak_s": 25.0,
+   "audio_s": 3.8
+  }
+ ],
+ "choices": [
+  {
+   "what": "first run, with the diffusion decoder in 8 bits as well",
+   "gpu_gib": 2.59,
+   "speak_s": 132.6,
+   "audio_s": 56.8,
+   "note": "0.16 GiB less, and slower"
+  },
+  {
+   "what": "first run, before the CPU returned the memory it frees and decoded each take in pieces",
+   "gpu_gib": 2.76,
+   "process_gib": 5.9,
+   "speak_s": 80.8,
+   "audio_s": 54.1,
+   "note": "same sound, 2 GiB more"
+  }
+ ]
+}
