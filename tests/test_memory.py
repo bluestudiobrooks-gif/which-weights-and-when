@@ -32,6 +32,11 @@ def test_eight_bits_help_only_if_the_expanded_copy_is_not_retained(official):
     assert peak["int8"] < peak["bf16"] < peak["int8-retained"]
 
 
+def test_gradients_of_earlier_utterances_add_their_size_to_the_peak(official):
+    first, second = (simulate(official, earlier=k).peak for k in (0, 1))
+    assert second - first == 4 * 18_087_936
+
+
 def test_closed_form_matches_the_replay(official):
     for shape in (dict(text=42, speech=51, reference=51), dict(text=80, speech=90, reference=82, batch=2)):
         for storage in ("int8", "bf16"):

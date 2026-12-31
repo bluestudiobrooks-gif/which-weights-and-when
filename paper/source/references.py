@@ -20,7 +20,7 @@ ARXIV = dict(
     flexgen="2303.06865", lohan="2403.06504", lspoffload="2406.10181", poet="2207.07697", tiny256="2206.15472",
     pocketllm="2407.01031", mobilefinetuner="2512.08211", dbouk="2606.19528", pact="2610.25048", ladder="2512.14237",
     llmem="2404.10933", lorafa="2308.03303", hubner="2502.05317", feng="2501.14925", benazir="2508.08531",
-    rdma="2609.18066", voxcpm="2509.24650", voxcpm2="2606.06928", khmer="2606.26618", voicetailor="2408.14739",
+    rdma="2609.18066", mccl="2610.39029", voxcpm="2509.24650", voxcpm2="2606.06928", khmer="2606.26618", voicetailor="2408.14739",
     purwar="2603.10904", decodability="2610.29345", flowmatching="2210.02747", dit="2212.09748", adamw="1711.05101",
     pytorch="1912.01703", bfloat16="1905.12322", ecapa="2005.07143", selsam="1706.08605",
 )

@@ -101,6 +101,8 @@ def shallow(config, divide):
 
 
 def main():
+    if len(sys.argv) < 3 or "--help" in sys.argv:
+        sys.exit(__doc__)
     model_dir, out, *parts = sys.argv[1:]
     parts = parts or list(PARTS)
     unknown = set(parts) - set(PARTS)

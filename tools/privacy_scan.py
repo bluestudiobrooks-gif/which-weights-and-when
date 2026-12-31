@@ -5,6 +5,7 @@
 FILE lists, one per line, words that must not appear (names, employers, places).  It is
 private too: keep it outside the repository.  Exits with status 1 if anything is found.
 This complements a secret scanner such as gitleaks; it does not replace one.
+PDF files are read with pdftotext, from poppler.
 """
 from __future__ import annotations
 
@@ -60,6 +61,14 @@ def commits():
         yield f"commit {digest[:8]}", f"{author}\n{committer}\n{message}".encode()
 
 
+def readable(data: bytes) -> str:
+    """The text of a file.  For a PDF, what its pages say and everything outside its compressed streams."""
+    if data.startswith(b"%PDF"):
+        pages = subprocess.run(["pdftotext", "-", "-"], input=data, capture_output=True, check=True).stdout
+        data = pages + re.sub(rb"stream\r?\n.*?endstream", b"", data, flags=re.DOTALL)
+    return data.decode("utf-8", "ignore")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--words", type=Path)
@@ -81,7 +90,7 @@ def main() -> int:
                 problems.append("forbidden file type")
             if len(data) > LARGEST:
                 problems.append(f"large file, {len(data):,} bytes")
-            text = data.decode("utf-8", "ignore")
+            text = readable(data)
             for kind, pattern in patterns.items():
                 for match in set(pattern.findall(text)) - ALLOWED:
                     if not match.endswith(NOT_A_MAILBOX):

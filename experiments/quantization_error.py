@@ -24,6 +24,8 @@ U = 2.0**-8  # largest relative error of rounding to bfloat16
 
 
 def main():
+    if len(sys.argv) < 3 or "--help" in sys.argv:
+        sys.exit(__doc__)
     model_dir, out = sys.argv[1:]
     read = CheckpointReader(model_dir)
     skeleton, _ = build(architecture(), shapes_only, "meta")

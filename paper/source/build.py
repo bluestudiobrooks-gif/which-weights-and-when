@@ -1,4 +1,4 @@
-"""Build paper/paper.pdf from the text in paper/source/text and the numbers in results/.
+"""Build paper/which_weights_and_when.pdf from the text in paper/source/text and the numbers in results/.
 
     python paper/source/build.py [--draft]
 
@@ -207,10 +207,21 @@ def print_pdf(page: Path, out: Path):
         )
 
 
+def sign(out: Path, author: str):
+    """Write the author in the PDF, in the space where Chrome describes itself.  No byte changes its position."""
+    data = out.read_bytes()
+    start = data.index(b"/Creator (")
+    end = data.index(b"\n/Producer", start)
+    entry = b"/Author (" + author.encode("latin-1") + b")\n/Creator (Google Chrome)"
+    if len(entry) > end - start:
+        raise ValueError("the entry does not fit")
+    out.write_bytes(data[:start] + entry.ljust(end - start) + data[end:])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--draft", action="store_true")
-    parser.add_argument("--out", type=Path, default=PAPER / "paper.pdf")
+    parser.add_argument("--out", type=Path, default=PAPER / "which_weights_and_when.pdf")
     arguments = parser.parse_args()
     work = Path(tempfile.gettempdir()) / "lowmem-paper"
     document = Document(arguments.draft)
@@ -218,6 +229,7 @@ def main():
     work.mkdir(exist_ok=True)
     page.write_text(document.assemble(prepare(work / "fonts")), encoding="utf-8")
     print_pdf(page, arguments.out)
+    sign(arguments.out, values.AUTHOR)
     words = len(re.sub(r"<[^>]+>", " ", page.read_text(encoding="utf-8").split("<body>")[1]).split())
     unused = sorted(set(document.references) - set(document.cited))
     print(f"{arguments.out.name}: {arguments.out.stat().st_size / 1024:.0f} KB, about {words} words, {len(document.cited)} references")

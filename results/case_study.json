@@ -1696,7 +1696,7 @@
   }
  },
  "stop_loss": {
-  "about": "Held-out stop loss with the adapters of some blocks switched on; mean over the cases with and without a reference.",
+  "about": "Held-out stop loss with the adapters of some blocks switched on; mean of one evaluation without a reference and one with it for every utterance. The history of the runs uses a second reference as well.",
   "first": {
    "released": 0.1340172937270836,
    "all_blocks": 0.018167041312153742,
@@ -1815,6 +1815,7 @@
    "design": "int8, store",
    "reserved_gib": 6.41,
    "limit_gib": 5.92,
+   "refused_mib": 11.0,
    "outcome": "stopped by the allocator limit"
   },
   {

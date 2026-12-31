@@ -52,6 +52,8 @@ def repeated(device, operation):
 
 
 def main():
+    if len(sys.argv) < 2 or "--help" in sys.argv:
+        sys.exit(__doc__)
     devices = ["cpu"] + (["mps"] if torch.backends.mps.is_available() else [])
     results = dict(
         torch=torch.__version__,

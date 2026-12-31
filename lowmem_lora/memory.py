@@ -186,8 +186,12 @@ def simulate(
     recompute=True,
     rank=32,
     train_blocks=BLOCKS,
+    earlier=0,
 ):
-    """Replay one training step on the meta device.  Returns the `LiveBytes` meter."""
+    """Replay one training step on the meta device.  Returns the `LiveBytes` meter.
+
+    `earlier` utterances of the same update have already left their gradients when the step begins.
+    """
     SCRATCH.clear()
     model, trainable = build(
         config, shapes_only, "meta", storage=storage, rank=rank, alpha=rank, train_blocks=train_blocks
@@ -203,6 +207,8 @@ def simulate(
     with attention_as_trained():
         # One step to create the optimizer state and the expansion buffers, then the one we count.
         training_step(model, trainable, optimizer, items, marks, patches=patches)
+        for _ in range(earlier):
+            training_step(model, trainable, None, items, marks, patches=patches)
         with watch(model, trainable, optimizer) as meter:
             training_step(model, trainable, optimizer, items, marks, patches=patches, meter=meter)
     SCRATCH.clear()

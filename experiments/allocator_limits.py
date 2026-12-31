@@ -88,6 +88,8 @@ def run(part, model_dir, low, high):
 
 
 def main():
+    if len(sys.argv) < 3 or "--help" in sys.argv:
+        sys.exit(__doc__)
     model_dir, out, *parts = sys.argv[1:]
     path = Path(out)
     results = json.loads(path.read_text()) if path.exists() else {}
@@ -102,7 +104,7 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--attempt":
+    if sys.argv[1:2] == ["--attempt"]:
         attempt(sys.argv[2], int(sys.argv[3]))
     else:
         main()

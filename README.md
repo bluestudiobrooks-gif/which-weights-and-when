@@ -7,9 +7,13 @@ of tensors by our count, and the process holds 2.6 GiB of GPU memory.
 This repository contains the program, the experiments, the results and the source of the paper
 
 > *Which Weights, and When: Adapting a 2.3-Billion-Parameter Speech Model on a 16 GB Mac mini.*
-> Jorge Luis Peña Sánchez, Blue Studio Lab, 2026. [DOI]
+> Jorge Luis Peña Sánchez, Blue Studio Lab, 2026. https://doi.org/10.5281/zenodo.25821147
 
-It is an independent project. It is not affiliated with OpenBMB, the authors of VoxCPM2.
+The PDF is in [`paper/which_weights_and_when.pdf`](paper/which_weights_and_when.pdf). It has not been peer reviewed.
+
+It is an independent project. It is not affiliated with OpenBMB, the authors of VoxCPM2. An
+[earlier project](https://github.com/suryxnshsingh/voxcpm2-lora-adapters) adapts the same model on
+a Mac with 24 GB, with the official trainer and 32-bit weights.
 
 ## The plan
 
@@ -59,7 +63,8 @@ hf download openbmb/VoxCPM2 --revision 7936080b41163874f38610f46f438e2c0757f9fd 
    ```
 
    `--train residual_lm,feat_decoder` trains only two of the three blocks and needs less memory.
-   The decision to stop speaking then stays as in the released model.
+   The decision to stop speaking then stays as in the released model. `--storage int8-retained`
+   uses the ordinary matrix product: with recomputation it needs about the same memory and is faster.
 4. Speak with the official package, which reads the result directly:
 
    ```python
@@ -137,5 +142,6 @@ the content. The statement in the paper gives the details.
 
 ## License
 
-Code: [Apache License 2.0](LICENSE); see [`NOTICE`](NOTICE). Paper: [CC BY 4.0]. To cite this work,
-see [`CITATION.cff`](CITATION.cff).
+Code: [Apache License 2.0](LICENSE); see [`NOTICE`](NOTICE). Text and figures of the paper:
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). To cite this work, see
+[`CITATION.cff`](CITATION.cff).

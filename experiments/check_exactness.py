@@ -80,6 +80,8 @@ def compare(ours, reference):
 
 
 def main():
+    if len(sys.argv) < 3 or "--help" in sys.argv:
+        sys.exit(__doc__)
     model_dir, out, *cache = sys.argv[1:]
     device, config, read = Device(), read_config(model_dir), CheckpointReader(model_dir)
     if cache:

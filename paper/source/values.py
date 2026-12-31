@@ -9,6 +9,8 @@ AUTHOR = "Jorge Luis Peña Sánchez"
 AFFILIATION = "Independent Machine Learning Researcher, Blue Studio Lab"
 ORCID = "0009-0006-8660-2097"
 DATE = "December 2026"
+PAPER_DOI, SOFTWARE_DOI = "10.5281/zenodo.25821147", "10.5281/zenodo.25821179"
+REPOSITORY = "https://github.com/bluestudiobrooks-gif/which-weights-and-when"
 LEAN_COMPILED = False  # becomes True only after `lake build` succeeds in lean/
 
 _RESULTS = Path(__file__).resolve().parents[2] / "results"
@@ -27,12 +29,16 @@ small, limits, subset, details = (_load(n) for n in ("memory_quarter", "allocato
 # The same comparison of gradients with recordings of the case study and with random numbers.
 exact, exact_random = _load("exactness_recordings"), _load("exactness")
 GIB, MIB = 2**30, 2**20
-census, designs = simulated["census"], simulated["designs"]
+census, designs, conversion = simulated["census"], simulated["designs"], simulated["conversion"]
 BLOCKS = ("base_lm", "residual_lm", "feat_decoder")
 PARTS = (*BLOCKS, "projections")
 
 
 # -- formatting ----------------------------------------------------------------------
+def link(address):
+    return f'<a href="{address}">{address.removeprefix("https://")}</a>'
+
+
 def n(value, digits=0):
     """1234567.8 -> 1,234,568"""
     return f"{value:,.{digits}f}".replace("-", "−")
@@ -101,6 +107,15 @@ def blocks_peak(blocks, design="int8, recompute", digits=2):
 
 
 ALL, TWO = " + ".join(BLOCKS), "residual_lm + feat_decoder"
+
+
+def accumulated_peak(design="int8, recompute"):
+    """Peak from the second utterance of an update on, when the gradients of all layers are alive."""
+    first, later = designs[design]["peak"], simulated["accumulated"][design]["peak"]
+    if not 0 < later - first <= 4 * lora:
+        raise KeyError("accumulated: the text says that the peak grows by the size of the gradients at most")
+    return gib(later)
+
 
 # -- case study ----------------------------------------------------------------------
 first, second = case["runs"]["first"], case["runs"]["second"]
@@ -214,7 +229,7 @@ def claims_table():
             [f"{n(lora)} trained numbers; 8-bit storage takes 33/64 of bf16", f"Proof; {checked}", "{@sec:proofs}"],
             ["Largest error of a stored weight", f"Proof; {checked}; checked on every weight", "{@sec:proofs}"],
             ["Loading needs at most the final size plus one matrix", f"Proof, for the plan; {checked}", "{@sec:proofs}"],
-            ["The peak is at most {@eq:simple}, given the sizes of each layer", f"Proof, for the plan; {checked}", "{@sec:proofs}"],
+            ["The bound of {@eq:simple} on the peak, given the sizes of each layer", f"Proof, for the plan; {checked}", "{@sec:proofs}"],
             ["Recomputing gives the same gradient as storing", f"Proof, if a layer is a function; {checked}; measured on the GPU", "{@sec:proofs}, {@tab:exact}"],
             ["The learned update has rank 32 at most, and starts at zero", f"Proof; {checked}", "{@sec:proofs}"],
             ["Bytes of each layer; peak of each design", "Replay without data", "{@sec:model}"],
@@ -234,7 +249,7 @@ def lean_table():
             ["<code>trainable_total</code>", f"36 layers of one kind and 12 of the other have {n(lora)} trained numbers", "Plan"],
             ["<code>storage_ratio</code>", "8-bit storage takes 33/64 of the bytes of bf16", "Plan"],
             ["<code>loading_le</code>", "Loading needs at most the final size plus the largest matrix", "Plan"],
-            ["<code>backward_le</code>, <code>forward_le</code>", "Bound {@eq:simple} for the backward pass, and a smaller one for the forward pass", "Plan"],
+            ["<code>backward_le</code>, <code>forward_le</code>", "The bound of {@eq:simple} for the backward pass, and a smaller one for a forward pass without earlier gradients", "Plan"],
             ["<code>recompute_eq_store</code>", "Recomputing and storing return the same gradients", "Plan"],
             ["<code>rank_update_le</code>, <code>zero_update</code>", "Rank of the update; the network when B = 0", "Numbers"],
             ["<code>frozen_pullback</code>", "{@eq:pullback}: the backward pass of a frozen layer needs only its weight", "Numbers"],
@@ -270,8 +285,9 @@ def census_table():
     for block, name in names.items():
         c = census[block]
         rows.append([name, n(c["in_8_bits"]), "8 bits", n(c["frozen_bytes"] - 2 * c["in_bf16"])])
-        rows.append(["&nbsp;&nbsp;norms and biases", n(c["in_bf16"]), "bf16", n(2 * c["in_bf16"])])
+    norms = sum(census[block]["in_bf16"] for block in names)
     rows += [
+        ["Norms and biases of the three blocks", n(norms), "bf16", n(2 * norms)],
         ["Projections between blocks", n(parameters("projections")), "bf16", n(census["projections"]["frozen_bytes"])],
         ["Tables of rotary positions", "—", "bf16", n(census["rotary tables"]["frozen_bytes"])],
         ["<b>Frozen</b>", n(total + codec), "", n(frozen)],
@@ -322,11 +338,21 @@ def swap_range():
     return f"{min(every):.1f} and {max(every):.1f}"
 
 
+def _gaps(of=lambda c: c["live"] - c["predicted"]):
+    """How far above the prediction the live memory was, in every case measured."""
+    return [of(c) for c in _cases()]
+
+
 def abstract_measured():
     return (
-        f"On the GPU, live memory peaks at {n(final()['live'], 2)} GiB. The driver reserves {n(final()['reserved'], 2)} GiB if the allocator "
-        f"is told not to take blocks larger than a tensor, and {n(final(at_default)['reserved'], 2)} GiB with its default limits."
+        f"on the GPU, live memory was {span(_gaps())} GiB higher in {len(_gaps())} cases. In test steps the driver reserved {n(final()['reserved'], 2)} GiB, "
+        f"against {n(final(at_default)['reserved'], 2)} GiB with the default limits of its allocator."
     )
+
+
+def length_measured():
+    rows = at_best["scaling"]
+    return f"{n(rows['length 64']['live'], 2)} to {n(rows['length 512']['live'], 2)}"
 
 
 def retained_measured():
@@ -342,7 +368,7 @@ def default_limits():
 
 
 def designs_text():
-    gaps = [c["live"] - c["predicted"] for c in _cases()]
+    gaps, shares = _gaps(), _gaps(lambda c: 100 * (c["live"] / c["predicted"] - 1))
     counted = [100 * (c["counted"] / c["predicted"] - 1) for c in _cases() if c["settings"]["recompute"]]
     stored, recomputed = at_best["full"]["int8, store"], at_best["bf16"]["bf16, recompute"]
     if not (stored["predicted"] < recomputed["predicted"] and stored["live"] > recomputed["live"]):
@@ -350,12 +376,20 @@ def designs_text():
     ordinary = [100 * (small["quarter"][k]["counted"] / small["quarter"][k]["predicted"] - 1) for k in ("bf16, store", "int8-retained, store")]
     return (
         f"{{@tab:designs}} compares the designs on the complete network. Live memory is above the prediction in the {len(gaps)} cases that we measured, "
-        f"{{@tab:quarter}} and {{@fig:scaling}} included, by {span(gaps)} GiB. That is enough to exchange the two designs that were closest, bf16 with recomputation and 8 bits with stored activations. "
+        f"{{@tab:quarter}} and {{@fig:scaling}} included, by {span(gaps)} GiB ({min(shares):.0f}% to {max(shares):.0f}%). That is enough to swap the order of two designs, bf16 with recomputation and 8 bits with stored activations. "
         "The replay had not forgotten any tensor: counted one by one on the GPU, "
-        f"they add up to the predicted peak within {max(abs(c) for c in counted):.1f}% when layers are recomputed. What is missing is the temporary memory of the "
-        f"kernels and the rounding of the allocator. There is one exception. With ordinary products and stored activations, the GPU retains {min(ordinary):.0f}% "
+        f"they add up to the predicted peak within {max(abs(c) for c in counted):.1f}% when layers are recomputed. The rest comes from the way in which the allocator counts: "
+        f"it can serve a request with a free buffer up to 32 MiB larger, and then the whole buffer is live. There is one exception. With ordinary products and stored activations, the GPU retains {min(ordinary):.0f}% "
         "more than the replay says, because PyTorch implements the linear product there as a single operation whose derivative keeps the input even when "
         "the weight is frozen; a test with small tensors, in the repository, shows it. Our function does not keep it."
+    )
+
+
+def eight_bits_text():
+    wide, ours = at_best["bf16"]["bf16, recompute"], final()
+    return (
+        f"With recomputation, 16-bit weights fit as well: the step reserves {n(wide['reserved'], 2)} GiB and takes {n(wide['seconds'], 1)} seconds instead of {n(ours['seconds'], 1)}. "
+        f"What 8 bits buy is {n(wide['reserved'] - ours['reserved'], 1)} GiB for the other programs that share the memory."
     )
 
 
@@ -366,14 +400,19 @@ def measured_caption():
 def allocator_text():
     ours, default, runs = final(), final(at_default), final(at_runs)
     loaded = at_runs["loading"]["28 layers, storage=int8"]["peak_reserved"]
+    keep, wait = final(policy="keep the cache"), final(policy="wait at every layer")
+    between = [c["after_step"][-1] for c in (keep, ours, wait)]
+    low = [c["reserved"] for c in limits["low"].values() if c["low"] < loaded]
+    if not (between[1] < between[0] <= between[2] and max(low) - min(low) < 0.005):
+        raise KeyError("allocator: the text says that only emptying the cache lowers what is held between steps")
     works = {k: [c for c in limits["high"].values() if (c["low"] > 10) == k and c["finished"]] for k in (True, False)}
     fails = {k: [c for c in limits["high"].values() if (c["low"] > 10) == k and not c["finished"]] for k in (True, False)}
     return (
         f"Reserved memory depends on the limits of the allocator. With its defaults, the final design reserves {n(default['reserved'], 2)} GiB, "
         f"{n(default['reserved'] - default['live'], 1)} more than its tensors need, and with the limits of our training runs it reserves the same. "
         f"The network holds {n(loaded, 2)} GiB of blocks once it is loaded; if the low limit is above that figure, the first request of the step adds a block of 1 GiB. "
-        f"With any low limit below it, blocks have the exact size from the start and the step reserves {n(ours['reserved'], 2)} GiB ({{@tab:limits}}), without taking longer. "
-        "Emptying the cache after every step, or waiting for the GPU at every layer, changes what is held between steps but not the peak. "
+        f"With any low limit below it, the allocator takes no such block and the step reserves {n(low[0], 2)} GiB ({{@tab:limits}}), without taking longer. "
+        f"Emptying the cache after every step lowers what is held between steps to {n(between[1], 2)} GiB, but not the peak; waiting for the GPU at every layer lowers neither. "
         f"The high limit is a guard, not a way to use less memory: when it is the only one that is lowered, the step fails at {n(max(c['high'] for c in fails[True]), 2)} GiB, "
         f"and when both are lowered it still runs at {n(min(c['high'] for c in works[False]), 2)}."
     )
@@ -404,16 +443,18 @@ def heap_text():
     return (
         f"This is what stopped our third attempt. We had lowered only the high limit, to {n(a['limit_gib'], 2)} GiB, with <code>torch.mps.set_per_process_memory_fraction</code>, "
         f"which leaves the low one at its default. The allocator saw no pressure and kept taking heaps of 1 GiB until they added up to {n(a['reserved_gib'], 1)} GiB, over the limit; "
-        f"the next buffer, of 11 MiB, was refused, although the tensors needed {peak('int8, store')} GiB. With a low limit of 0.15, a step of the same design "
+        f"the next buffer, of {n(a['refused_mib'])} MiB, was refused, although the tensors of a typical step need {peak('int8, store')} GiB. With a low limit of 0.15, a step of the same design "
         f"runs with {n(full['reserved'], 2)} GiB reserved."
     )
 
 
 def scaling_text():
-    rows = at_best["scaling"].values()
+    table = at_best["scaling"]
+    rows, short, long = table.values(), table["length 64"], table["length 512"]
     return (
-        f"The measurements follow the replay, between {n(min(c['live'] - c['predicted'] for c in rows), 2)} and {n(max(c['live'] - c['predicted'] for c in rows), 2)} GiB above it, "
-        f"and the memory reserved is at most {n(max(c['reserved'] - c['live'] for c in rows), 2)} GiB above the live peak."
+        f"The measurements are {n(min(c['live'] - c['predicted'] for c in rows), 2)} to {n(max(c['live'] - c['predicted'] for c in rows), 2)} GiB above the replay, and less regular: "
+        f"from 64 to 512 positions live memory grew by {n(long['live'] - short['live'], 2)} GiB, not {n(long['predicted'] - short['predicted'], 2)}. "
+        f"The memory reserved is at most {n(max(c['reserved'] - c['live'] for c in rows), 2)} GiB above the live peak."
     )
 
 
@@ -421,7 +462,7 @@ COMPARISONS = {
     "int8, repeat": ("The same step twice", "complete"),
     "int8, recompute vs store": ("Recomputed and stored activations", "complete"),
     "int8 vs bf16": ("8 bits and bf16", "complete"),
-    "int8, other draws": ("Two draws of the noise", "complete"),
+    "int8, other draws": ("Other positions, times and noise", "complete"),
     "1/2 of the layers, int8 vs float32": ("8 bits and 32 bits", "half"),
     "1/2 of the layers, bf16 vs float32": ("bf16 and 32 bits", "half"),
     "1/4 of the layers, int8 vs float32": ("8 bits and 32 bits", "one quarter"),
@@ -441,7 +482,7 @@ def exactness_table():
         rows.append([name, network, *cells])
     return table(
         "exact",
-        "Relative distance between two gradients of the trained matrices, summed over four recordings of the case study. Except in the fourth row, both use the same noise.",
+        "Relative distance between two gradients of the trained matrices, summed over four recordings of the case study. Except in the fourth row, both use the same random draws.",
         ["Comparison", "Network", "Distance (%)", "Cosine", "Worst matrix (%)"],
         rows,
         kind="small",
@@ -452,20 +493,33 @@ def _distance_of_worst(comparison):
     return percent(comparison["worst_matrix"], 1, 0)
 
 
+def _by_block(name, block, digits=1):
+    return percent(exact[name]["by_block"][block]["relative_distance"], 1, digits)
+
+
 def exactness_text():
     for results in (exact, exact_random):
         if not (results["int8, repeat"]["identical"] and results["int8, recompute vs store"]["identical"]):
             raise KeyError("exactness: the text assumes identical gradients")
     return (
-        "To answer, we gave the matrices $B$ small random values, so that every trained matrix has a gradient, and compared gradients computed from the same recordings and the same noise. "
+        "To answer, we gave the matrices $B$ small random values, with a standard deviation of 0.001, so that every trained matrix has a gradient. We then compared gradients computed from the same four recordings, with $K = 64$ and the same random draws. "
         "Two identical steps give identical gradients on this GPU, bit by bit, and so do a step that stores its activations and one that recomputes them: "
-        "the hypothesis of the proof in {@sec:proofs} holds here.<sup><a href=\"#note:index\">d</a></sup> What does change the gradient is the arithmetic ({@tab:exact}). "
+        "the hypothesis of the proof in {@sec:proofs} holds here.<sup><a href=\"#note:index\">e</a></sup>"
+    )
+
+
+def arithmetic_text():
+    reduced = [flow for k, c in exact.items() if "of the layers" in k for flow, _ in c["losses"]]
+    return (
+        "What does change the gradient is the arithmetic ({@tab:exact}). "
         f"In the complete network the gradient with 8-bit weights is at a relative distance of {_distance('int8 vs bf16')}% from the one with bf16 weights. "
-        f"For comparison, drawing other noise for the same recordings moves it by {_distance('int8, other draws', 0)}%. "
+        f"For comparison, drawing other positions, times and noise for the same recordings moves it by {_distance('int8, other draws', 0)}%. "
+        f"The language model depends less on those draws: there the two figures are {_by_block('int8 vs bf16', 'base_lm')}% and {_by_block('int8, other draws', 'base_lm')}%. "
         f"In networks with a quarter and a half of the layers, which fit in 32 bits, the gradient is {_distance('1/4 of the layers, int8 vs float32')}% and {_distance('1/2 of the layers, int8 vs float32')}% away from the 32-bit one with 8 bits, "
         f"and {_distance('1/4 of the layers, bf16 vs float32')}% and {_distance('1/2 of the layers, bf16 vs float32')}% with bf16. "
-        "With random numbers in place of recordings, which is what readers can repeat, the two identities also hold, "
-        f"but 8 bits and bf16 are {_distance('int8 vs bf16', 0, exact_random)}% apart: the network amplifies small errors more when its input is unlike anything it has seen."
+        f"A network with layers removed no longer models speech (its flow loss is between {n(min(reduced), 1)} and {n(max(reduced), 1)}), so these figures need not hold for the complete one. "
+        "With random numbers in place of recordings, which is what readers can repeat, the two identities also hold, but the arithmetic matters more: "
+        f"8 bits and bf16 are {_distance('int8 vs bf16', 0, exact_random)}% apart, and other draws only move the gradient by {_distance('int8, other draws', 1, exact_random)}%. We have not studied why."
     )
 
 
@@ -492,12 +546,26 @@ def subset_text():
     return (
         "Switching adapters off is not the same as never training them, so we also repeated the first run training only those two blocks, with the same data, initial values and noise. "
         f"The flow loss ended {percent(start['flow'] - end['flow'], start['flow'])}% below the released model, against {gain('first', 'held_out')}% with the three blocks. "
-        f"The run made {subset['steps']} updates in {n(subset['minutes'])} minutes and never had more than {n(subset['peak_reserved'], 2)} GiB reserved."
+        f"The run made {subset['steps']} updates in {n(subset['minutes'])} minutes. It reserved up to {n(subset['peak_reserved'], 2)} GiB and its process took {n(subset['peak_footprint'], 2)}, more than the {n(at_best['blocks'][TWO]['reserved'], 2)} and {n(at_best['blocks'][TWO]['footprint'], 2)} of the short measurement: "
+        "a real run has utterances of many lengths, accumulates gradients and stops to evaluate, and we have not separated those effects."
     )
 
 
+def stop_text():
+    """The stop loss reaches its lowest value before the end of both runs."""
+    parts = []
+    for run, name in (("first", "held_out"), ("second", "held_out_all")):
+        rows = case["runs"][run][name]
+        best = min(rows, key=lambda r: r["stop"])
+        if best is rows[-1]:
+            raise KeyError("stop loss: the text says that it was lowest before the end")
+        parts.append((best["step"], n(best["stop"], 3), n(rows[-1]["stop"], 3)))
+    (a, b, c), (d, e, f) = parts
+    return f"it was lowest after {a} and {d} updates and then rose, from {b} to {c} in the first run and from {e} to {f} in the second, which may be overfitting"
+
+
 def training_caption():
-    return "In the third run only the residual model and the decoder have adapters; everything else is as in the first."
+    return "In the two-block run only the residual model and the decoder have adapters; everything else is as in the first."
 
 
 def gpu_minutes():

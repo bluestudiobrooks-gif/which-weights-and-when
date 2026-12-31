@@ -1,11 +1,12 @@
-@page { size: Letter; margin: 24mm 25mm 23mm; @bottom-center { content: counter(page); font: 9pt "Paper Text", serif; color: #3c4048 } }
+@page { size: Letter; margin: 22mm 24mm 21mm; @bottom-center { content: counter(page); font: 9pt "Paper Text", serif; color: #3c4048 } }
 * { box-sizing: border-box }
-html { font-size: 10.4pt }
-body { margin: 0; font-family: "Paper Text", "Paper Math", "STIX Two Text", "Times New Roman", serif; line-height: 1.36; color: #15181e; text-align: justify; hyphens: auto; font-variant-numeric: lining-nums }
-p { margin: 0 0 .62em; orphans: 2; widows: 2 }
+html { font-size: 10.2pt }
+body { margin: 0; font-family: "Paper Text", "Paper Math", "STIX Two Text", "Times New Roman", serif; line-height: 1.32; color: #15181e; text-align: justify; hyphens: auto; font-variant-numeric: lining-nums }
+p { margin: 0 0 .56em; orphans: 2; widows: 2 }
+p:has(+ ul), p:has(+ ol) { break-after: avoid }
 h1 { font-size: 18.5pt; line-height: 1.2; text-align: center; font-weight: 700; margin: 1mm 0 4mm; hyphens: none; text-wrap: balance }
-h2 { font-size: 13pt; line-height: 1.25; margin: 5.6mm 0 1.9mm; break-after: avoid; text-align: left; hyphens: none }
-h3 { font-size: 10.9pt; line-height: 1.3; margin: 3.8mm 0 1.2mm; break-after: avoid; text-align: left; hyphens: none }
+h2 { font-size: 12.8pt; line-height: 1.25; margin: 5mm 0 1.7mm; break-after: avoid; text-align: left; hyphens: none }
+h3 { font-size: 10.7pt; line-height: 1.3; margin: 3.4mm 0 1.1mm; break-after: avoid; text-align: left; hyphens: none }
 .number { margin-right: .5em }
 h2 .number + *, h3 .number + * { margin: 0 }
 a { color: #1d4f91; text-decoration: none }
@@ -18,10 +19,10 @@ code { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: .8em; hyphe
 pre { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 7.6pt; line-height: 1.38; background: #f5f6f8; padding: 2.4mm 3mm; margin: 0 0 3mm; text-align: left; white-space: pre-wrap; break-inside: avoid }
 ul, ol { margin: 0 0 .7em; padding-left: 6mm }
 li { margin: 0 0 .22em }
-figure { margin: 3.6mm 0 4.2mm; break-inside: avoid; text-align: center }
+figure { margin: 3.2mm 0 3.8mm; break-inside: avoid; text-align: center }
 figure svg { display: block; margin: 0 auto; width: 100%; height: auto }
 figcaption, .caption { font-size: 9pt; line-height: 1.32; margin: 1.6mm 0 0; text-align: justify }
-.table { margin: 3.6mm 0 4.2mm; break-inside: avoid }
+.table { margin: 3.2mm 0 3.8mm; break-inside: avoid }
 .table .caption { margin: 0 0 1.4mm; break-after: avoid }
 table { border-collapse: collapse; width: 100%; font-size: 8.7pt; line-height: 1.28; text-align: left; font-variant-numeric: lining-nums tabular-nums; hyphens: none }
 thead { border-top: .8pt solid #15181e; border-bottom: .5pt solid #15181e }
@@ -49,4 +50,5 @@ sup, sub { line-height: 0; font-size: .72em }
 .footnotes p { font-size: 8.4pt; line-height: 1.3; margin: 0 0 .7mm; text-align: left; hyphens: none }
 
 [id="tab:claims"] th:first-child { width: 50% }
+[id="tab:limits"] td { padding-top: .38mm; padding-bottom: .38mm }
 [id="tab:claims"] th:last-child { width: 15% }

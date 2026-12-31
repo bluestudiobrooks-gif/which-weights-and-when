@@ -116,6 +116,8 @@ def load_cache(path):
 
 
 def main() -> None:
+    if len(sys.argv) < 4 or "--help" in sys.argv:
+        sys.exit(__doc__)
     model_dir, manifest, out = sys.argv[1:4]
     base = Path(manifest).parent
     rows = [json.loads(line) for line in Path(manifest).read_text(encoding="utf-8").splitlines() if line.strip()]

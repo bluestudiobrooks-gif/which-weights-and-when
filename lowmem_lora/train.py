@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 # Apple GPUs, as fractions of the memory recommended for the GPU (11.84 GiB on a 16 GB Mac mini).
-# Low: below the frozen weights, so that the allocator never takes blocks larger than a tensor.
+# Low: below the frozen weights, so that the allocator stops taking blocks of 1 GiB.
 # High: fail with an error, instead of filling the swap, if the job outgrows its share.
 os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.15")
 os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.45")
@@ -117,7 +117,8 @@ def parse_arguments(argv=None):
     p.add_argument("--rank", type=int, default=32)
     p.add_argument("--patches", type=int, default=128, help="diffusion examples drawn from each utterance")
     p.add_argument("--train", default=",".join(BLOCKS), help="blocks that receive a LoRA")
-    p.add_argument("--storage", default="int8", choices=("int8", "bf16"))
+    p.add_argument("--storage", default="int8", choices=("int8", "int8-retained", "bf16"),
+                   help="int8-retained uses the ordinary product: a little faster, and only sensible while layers are recomputed")
     p.add_argument("--no-recompute", action="store_true", help="keep every activation")
     p.add_argument("--cache-limit", type=float, default=4.2, help="empty the allocator's cache above this many GiB")
     p.add_argument("--reference-rate", type=float, default=0.5)

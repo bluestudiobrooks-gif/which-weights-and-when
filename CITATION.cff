@@ -9,6 +9,9 @@ authors:
     orcid: "https://orcid.org/0009-0006-8660-2097"
 license: Apache-2.0
 version: 1.0.0
+date-released: "2026-12-31"
+doi: 10.5281/zenodo.25821179
+repository-code: "https://github.com/bluestudiobrooks-gif/which-weights-and-when"
 abstract: >-
   Training program, memory simulator, measurements and figures of the paper on adapting
   a 2.3-billion-parameter speech model on a computer with 16 GB of unified memory.
@@ -19,3 +22,17 @@ keywords:
   - unified memory
   - Apple silicon
   - text-to-speech
+preferred-citation:
+  type: article
+  title: "Which Weights, and When: Adapting a 2.3-Billion-Parameter Speech Model on a 16 GB Mac mini"
+  authors:
+    - family-names: Peña Sánchez
+      given-names: Jorge Luis
+      affiliation: Blue Studio Lab
+      orcid: "https://orcid.org/0009-0006-8660-2097"
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25821147
+  publisher:
+    name: Zenodo
+  notes: Preprint, not peer reviewed

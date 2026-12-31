@@ -62,6 +62,11 @@
    "64x1024": 131072
   }
  },
+ "conversion": {
+  "as_read": 25165824,
+  "stored": 12976128,
+  "peak": 176947200
+ },
  "designs": {
   "bf16, store": {
    "peak": 5920644776,
@@ -23528,6 +23533,34 @@
    }
   }
  },
+ "accumulated": {
+  "int8, store": {
+   "peak": 4229822120,
+   "at_peak": {
+    "where": "forward:feat_decoder.11",
+    "frozen": 2012747136,
+    "scratch": 87818240,
+    "trainable": 72351744,
+    "gradients": 72351744,
+    "optimizer": 144703488,
+    "kept": 1825420584,
+    "working": 14429184
+   }
+  },
+  "int8, recompute": {
+   "peak": 2584314692,
+   "at_peak": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 2012747136,
+    "scratch": 87818240,
+    "trainable": 72351744,
+    "gradients": 72351744,
+    "optimizer": 144703488,
+    "kept": 62661052,
+    "working": 131681288
+   }
+  }
+ },
  "formula": {
   "typical": {
    "frozen": 2012747136,
@@ -23608,16 +23641,6 @@
    "total": 2424634248,
    "stored_inputs": 40894464,
    "replay": 2429098692
-  },
-  "patches 128": {
-   "frozen": 2012747136,
-   "scratch": 87818240,
-   "learned": 72351744,
-   "moments": 144703488,
-   "moving": 189877256,
-   "total": 2507497864,
-   "stored_inputs": 58195968,
-   "replay": 2511962948
   },
   "patches 256": {
    "frozen": 2012747136,

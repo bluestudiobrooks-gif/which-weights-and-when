@@ -15,8 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
 from torch import nn
 
-from lowmem_lora.memory import KINDS, plan_bytes, simulate
+from lowmem_lora.memory import KINDS, LiveBytes, plan_bytes, simulate
 from lowmem_lora.network import BLOCKS, architecture, build, shapes_only
+from lowmem_lora.quant import quantize
 
 TYPICAL = dict(text=42, speech=51, reference=51)
 DESIGNS = {
@@ -83,6 +84,16 @@ def census(config) -> dict:
     return table
 
 
+def conversion(config) -> dict:
+    """Bytes alive while the largest matrix is converted to 8 bits, the matrix as it is read included."""
+    model, _ = build(config, shapes_only, "meta", storage="int8")
+    rows, cols = max((m.q.shape for m in model.modules() if hasattr(m, "q")), key=lambda shape: shape[0] * shape[1])
+    with torch.no_grad(), LiveBytes("meta") as meter:
+        weight = torch.empty(rows, cols, dtype=torch.bfloat16, device="meta")
+        kept = quantize(weight)
+    return dict(as_read=size(weight), stored=sum(size(t) for t in kept), peak=meter.peak)
+
+
 def summary(meter) -> dict:
     return dict(peak=meter.peak, at_peak=meter.at_peak)
 
@@ -96,9 +107,11 @@ def curve(meter, points: int = 480) -> dict:
 
 
 def main():
+    if len(sys.argv) < 2 or "--help" in sys.argv:
+        sys.exit(__doc__)
     out = Path(sys.argv[1])
     config = architecture()
-    results = dict(typical=TYPICAL, census=census(config), designs={}, timeline={}, length={}, patches={}, batch={}, blocks={}, formula={})
+    results = dict(typical=TYPICAL, census=census(config), conversion=conversion(config), designs={}, timeline={}, length={}, patches={}, batch={}, blocks={}, accumulated={}, formula={})
 
     def save():
         out.write_text(json.dumps(results, indent=1))
@@ -124,9 +137,12 @@ def main():
             name: summary(simulate(config, **DESIGNS[name], **TYPICAL, train_blocks=blocks))
             for name in ("int8, store", "int8, recompute")
         }
+    # From the second utterance of an update on, the gradients of every layer are alive from the start.
+    for name in ("int8, store", "int8, recompute"):
+        results["accumulated"][name] = summary(simulate(config, **DESIGNS[name], **TYPICAL, earlier=1))
     cases = [("typical", {})]
     cases += [(f"length {n}", of_length(n)) for n in (64, 128, 256, 512)]
-    cases += [(f"patches {k}", dict(patches=k)) for k in (16, 32, 64, 128, 256, 512, 1024)]
+    cases += [(f"patches {k}", dict(patches=k)) for k in (16, 32, 64, 256, 512, 1024)]
     cases += [(f"batch {b}", dict(batch=b)) for b in (2, 4, 8, 16)]
     for name, options in cases:
         shape = {**TYPICAL, **options}

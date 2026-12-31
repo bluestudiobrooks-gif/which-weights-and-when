@@ -363,6 +363,20 @@
   "venue": "",
   "comment": "8 pages, 13 figures, accepted by ACM RACS'26"
  },
+ "mccl": {
+  "arxiv": "2610.39029",
+  "title": "MCCL: Training Pytorch models across a fleet of Macs at Skywalker Sound",
+  "authors": [
+   "Kevin Sasso",
+   "Chris Fiegel",
+   "Francis Aitken",
+   "Nicolas Tsingos",
+   "Nicholas Tong"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": ""
+ },
  "voxcpm": {
   "arxiv": "2509.24650",
   "title": "VoxCPM: Tokenizer-Free TTS for Context-Aware Speech Generation and True-to-Life Voice Cloning",
