@@ -1,5 +1,6 @@
 # Versions used for every result in the paper (Python 3.12, macOS 27).
 torch==2.9.1
+torchaudio==2.9.1  # voxcpm needs it, and it must match torch
 voxcpm==2.0.3
 safetensors==0.8.0
 transformers==5.27.1
