@@ -11,7 +11,7 @@ ORCID = "0009-0006-8660-2097"
 DATE = "December 2026"
 PAPER_DOI, SOFTWARE_DOI = "10.5281/zenodo.25821147", "10.5281/zenodo.25821179"
 REPOSITORY = "https://github.com/bluestudiobrooks-gif/which-weights-and-when"
-LEAN_COMPILED = False  # becomes True only after `lake build` succeeds in lean/
+LEAN = (Path(__file__).resolve().parents[2] / "lean" / "lean-toolchain").read_text().strip().split(":v")[1]  # `lake build` succeeds with it
 
 _RESULTS = Path(__file__).resolve().parents[2] / "results"
 
@@ -210,17 +210,8 @@ def quarter_table():
     )
 
 
-def lean_status():
-    if LEAN_COMPILED:
-        return "All of them have been checked by Lean."
-    return (
-        "The Lean files have not been compiled yet, because the computer used here had no Lean installation; "
-        "until they are, the proofs to rely on are the ones in this paper."
-    )
-
-
 def claims_table():
-    checked = "Lean" if LEAN_COMPILED else "Lean draft"
+    checked = "Lean"
     return table(
         "claims",
         "Evidence behind each statement.",
@@ -246,10 +237,10 @@ def lean_table():
         "Contents of the Lean files.",
         ["Name", "Statement", "File"],
         [
-            ["<code>trainable_total</code>", f"36 layers of one kind and 12 of the other have {n(lora)} trained numbers", "Plan"],
+            ["<code>trainable_total</code>, <code>trainable_by_block</code>", f"36 layers of one kind and 12 of the other have {n(lora)} trained numbers", "Plan"],
             ["<code>storage_ratio</code>", "8-bit storage takes 33/64 of the bytes of bf16", "Plan"],
             ["<code>loading_le</code>", "Loading needs at most the final size plus the largest matrix", "Plan"],
-            ["<code>backward_le</code>, <code>forward_le</code>", "The bound of {@eq:simple} for the backward pass, and a smaller one for a forward pass without earlier gradients", "Plan"],
+            ["<code>backward_le</code>, <code>later_le</code>, <code>forward_le</code>", "The bound of {@eq:simple}, and a smaller one for the first forward pass", "Plan"],
             ["<code>recompute_eq_store</code>", "Recomputing and storing return the same gradients", "Plan"],
             ["<code>rank_update_le</code>, <code>zero_update</code>", "Rank of the update; the network when B = 0", "Numbers"],
             ["<code>frozen_pullback</code>", "{@eq:pullback}: the backward pass of a frozen layer needs only its weight", "Numbers"],

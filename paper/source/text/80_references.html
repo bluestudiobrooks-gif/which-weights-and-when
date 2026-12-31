@@ -8,4 +8,5 @@
 <p id="note:mlx"><sup>d</sup> mlx-lm, https://github.com/ml-explore/mlx-lm (file <code>LORA.md</code>), and mlx-tune 0.6.0, https://pypi.org/project/mlx-tune, consulted on December 30, 2026.</p>
 <p id="note:index"><sup>e</sup> This needed one precaution. The objective draws positions with replacement, and on an Apple GPU the derivative of <code>x[index]</code> adds the contributions of a repeated position in an order that changes from run to run: {{index_note()}} The released program uses <code>index_select</code>. Our training runs used the first form.</p>
 <p id="note:dtype"><sup>f</sup> Package <code>voxcpm</code> 2.0.3, function <code>pick_runtime_dtype</code>, added by pull request 263 of https://github.com/OpenBMB/VoxCPM.</p>
+<p id="note:nanoda"><sup>g</sup> https://github.com/ammkrn/nanoda_lib, version 0.4.31, included with Lean {{LEAN}}. The script <code>lean/check.sh</code> exports our theorems and everything that they use, and runs it.</p>
 </div>

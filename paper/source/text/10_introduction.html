@@ -11,7 +11,7 @@
 <ol>
 <li>An account, at the three levels, of the memory of a training step for a complete speech model, with cases in which the saving of one level is cancelled by the next ({@sec:method, @sec:experiments}).</li>
 <li>A memory plan for VoxCPM2 whose predicted live peak is {{peak("int8, recompute")}} GiB: what is computed once, what is stored in 8 bits, what is trained, what is recomputed, how many examples the diffusion decoder sees, and where to put the limits of the allocator so that the process does not hold much more ({@sec:method}).</li>
-<li>Two ways to predict the peak without a GPU, a replay of the real program on tensors without data and a closed formula ({@sec:model}), compared with measurements on the device ({@sec:experiments}).</li>
+<li>Two ways to predict the peak without a GPU, a replay of the real program on tensors without data and a closed formula ({@sec:model}), compared with measurements on the device ({@sec:experiments}). The bounds behind the plan are proved in Lean 4 ({@sec:lean}).</li>
 <li>A case study with one voice, including which blocks are worth adapting. The two smaller blocks hold {{percent(parameters("residual_lm") + parameters("feat_decoder"), on_device, 0)}}% of the frozen weights on the device and gave {{share("first")}}% and {{share("second")}}% of the reduction of the held-out flow loss in two runs; adapting the language model helped only with the decision to stop speaking ({@sec:blocks, @sec:voice}).</li>
 </ol>
 <p>None of the techniques is new. {@sec:related} says what already existed, and {@sec:retained} says which of our own pieces turned out to be unnecessary for the peak.</p>

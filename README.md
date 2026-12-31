@@ -111,7 +111,7 @@ print(meter.at_peak)   # bytes by role at the moment of the peak
 the aggregated results of the experiments with a voice. They cannot be repeated by others, because
 the recordings are private.
 
-[`lean/`](lean/README.md) has the mathematical statements of the paper written for Lean 4.
+[`lean/`](lean/README.md) has the mathematical statements of the paper, proved in Lean 4 and accepted by a second, independent checker.
 
 ## The limits on another computer
 

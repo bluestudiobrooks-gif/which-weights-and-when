@@ -1,7 +1,6 @@
 /-
-Statements about the memory plan that need nothing beyond the Lean 4 core library.
-
-STATUS: written by hand, NOT YET COMPILED.  See lean/README.md.
+Statements about the memory plan.  They need nothing beyond Lean 4 itself: to check this file,
+run `lean LowMem/Plan.lean` in the folder `lean`.  It prints nothing when every proof is correct.
 -/
 namespace LowMem
 
@@ -136,6 +135,13 @@ theorem forward_le (ls : List Layer) :
     rcases h with h | h
     · omega
     · have := ih _ _ h; omega
+
+/-- From the second utterance of an update on, the gradients of all the layers are alive from
+the start.  In both passes, a layer at work then finds the inputs of the layers up to it and
+every gradient, and the bound is the same. -/
+theorem later_le (ls : List Layer) (held b : Nat) (h : b ∈ forward (held + grads ls) ls) :
+    b ≤ held + inputs ls + grads ls + largestWork ls := by
+  have := forward_le ls _ _ h; omega
 
 /-! ## 5. Recomputing gives the same gradient
 

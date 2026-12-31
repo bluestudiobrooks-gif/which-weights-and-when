@@ -1,0 +1,17 @@
+{
+  "export_file_path": ".lake/check/proofs.export",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 4,
+  "pp_declars": [
+    "LowMem.trainable_total", "LowMem.trainable_by_block", "LowMem.storage_ratio",
+    "LowMem.loading_le", "LowMem.backward_le", "LowMem.forward_le", "LowMem.later_le",
+    "LowMem.recompute_eq_store", "LowMem.rank_update_le", "LowMem.zero_update",
+    "LowMem.frozen_pullback", "LowMem.quant_error", "LowMem.code_range", "LowMem.stored_error"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": { "proofs": false, "width": 100 },
+  "print_success_message": true
+}

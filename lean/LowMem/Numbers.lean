@@ -1,9 +1,19 @@
 /-
-Statements that use real numbers and matrices, and therefore Mathlib.
-
-STATUS: written by hand, NOT YET COMPILED.  See lean/README.md.
+Statements that use real numbers and matrices.  They need Mathlib: see README.md in the folder
+`lean` for the way to check them.
 -/
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+public section
 
 namespace LowMem
 
@@ -42,19 +52,13 @@ the clamp in the program never acts. -/
 theorem code_range (w s : ℝ) (hs : 0 < s) (hw : |w| ≤ 127 * s) : |round (w / s)| ≤ 127 := by
   have h : |w / s| ≤ 127 := by
     rw [abs_div, abs_of_pos hs, div_le_iff₀ hs]; exact hw
-  have h' := abs_le.mp h
-  rw [abs_le]
-  constructor
-  · have : (-127 : ℝ) - 1 / 2 < round (w / s) + 0 := by
-      have := abs_le.mp (abs_sub_round (w / s)); linarith
-    have : (-128 : ℤ) < round (w / s) := by
-      have h2 : ((-128 : ℤ) : ℝ) < round (w / s) := by push_cast; linarith
-      exact_mod_cast h2
-    omega
-  · have h2 : (round (w / s) : ℝ) < ((128 : ℤ) : ℝ) := by
-      have := abs_le.mp (abs_sub_round (w / s)); push_cast; linarith
-    have : round (w / s) < 128 := by exact_mod_cast h2
-    omega
+  have range := abs_le.mp h
+  have near := abs_le.mp (abs_sub_round (w / s))
+  have low : ((-128 : ℤ) : ℝ) < round (w / s) := by push_cast; linarith
+  have high : (round (w / s) : ℝ) < ((128 : ℤ) : ℝ) := by push_cast; linarith
+  have low' : (-128 : ℤ) < round (w / s) := by exact_mod_cast low
+  have high' : round (w / s) < 128 := by exact_mod_cast high
+  exact abs_le.mpr ⟨by omega, by omega⟩
 
 /-- The step and the final product are both rounded to bfloat16, with relative errors `d₁` and
 `d₂` of at most `u` (2⁻⁸ for bfloat16).  The error grows by at most `(2u + u²)|q|s`. -/

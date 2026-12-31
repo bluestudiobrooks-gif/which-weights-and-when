@@ -11,8 +11,8 @@
 <p><b>Recomputing gives the same gradient.</b> Let layer $i$ be a function $f_i$, let $R_i(x)$ be everything its backward pass needs when its input is $x$, and let $P_i(R, \bar{y})$ be that backward pass. Storing keeps $R_i(x_i)$; recomputing keeps $x_i$ and evaluates $R_i(x_i)$ later. By induction from the last layer to the first, both call each $P_i$ with the same arguments, so they return the same gradients. The only hypothesis is that $f_i$, $R_i$ and $P_i$ are functions: the same arguments give the same result. It holds for exact numbers and for floating-point numbers on a deterministic device. Whether a GPU is one is an experimental question ({@sec:same}).</p>
 <p><b>What a LoRA can learn.</b> The rank of $B A$ is at most $r$, since its columns are combinations of the $r$ columns of $B$. While $B = 0$ the network is the released one.</p>
 
-<h2 id="lean" class="appendix">Lean statements</h2>
-<p>The statements are in the folder <code>lean/</code> of the repository. The first file needs only Lean 4 and the second needs mathlib. {{lean_status()}}</p>
+<h2 id="lean" class="appendix">Proofs in Lean</h2>
+<p>The proofs are in the folder <code>lean/</code> of the repository. The first file needs only Lean 4 and the second needs mathlib. Both compile with Lean {{LEAN}} and a fixed version of mathlib. A third file makes the build fail if a proof has a gap or rests on anything but the three standard axioms of Lean. Nanoda,<sup><a href="#note:nanoda">g</a></sup> a checker written independently in Rust, also accepts them. The check was useful: in our first draft of <code>code_range</code>, Lean rejected a strict inequality that fails at the boundary. The statement was true, and its proof was corrected.</p>
 {{lean_table()}}
 {{claims_table()}}
 <p>As an example, this is the statement about recomputation. A <code>Step</code> is a layer: <code>run</code> gives its output, <code>interior</code> everything its backward pass needs, and <code>pull</code> is that backward pass.</p>
