@@ -1,0 +1,51 @@
+{
+ "torch": "2.9.1",
+ "saved": {
+  "cpu": {
+   "linear(x, w)": {
+    "node": "MmBackward0",
+    "keeps_input": false,
+    "keeps_weight": true
+   },
+   "x @ w.T": {
+    "node": "MmBackward0",
+    "keeps_input": false,
+    "keeps_weight": true
+   }
+  },
+  "mps": {
+   "linear(x, w)": {
+    "node": "LinearBackward0",
+    "keeps_input": true,
+    "keeps_weight": true
+   },
+   "x @ w.T": {
+    "node": "MmBackward0",
+    "keeps_input": false,
+    "keeps_weight": true
+   }
+  }
+ },
+ "repeated": {
+  "cpu": {
+   "x[index]": {
+    "repetitions": 195,
+    "different": 0
+   },
+   "x.index_select(0, index)": {
+    "repetitions": 195,
+    "different": 0
+   }
+  },
+  "mps": {
+   "x[index]": {
+    "repetitions": 195,
+    "different": 41
+   },
+   "x.index_select(0, index)": {
+    "repetitions": 195,
+    "different": 0
+   }
+  }
+ }
+}

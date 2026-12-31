@@ -1,0 +1,21 @@
+# Nothing that carries a voice belongs in this repository.
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.pt
+*.pth
+*.npz
+*.npy
+*.safetensors
+manifest*.jsonl
+!examples/manifest.example.jsonl
+runs/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+lean/.lake/

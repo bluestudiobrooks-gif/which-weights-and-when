@@ -1,0 +1,851 @@
+{
+ "machine": {
+  "torch": "2.9.1",
+  "system": "macOS-27.0-arm64-arm-64bit",
+  "device": "mps",
+  "recommended_max": 11.840011596679688,
+  "low_watermark": "0.15",
+  "high_watermark": "0.45"
+ },
+ "loading": {
+  "28 layers, storage=int8": {
+   "seconds": 17.53164454200305,
+   "live": 1.9419000148773193,
+   "peak_reserved": 2.250457763671875,
+   "peak_footprint": 2.7662543430924416
+  },
+  "28 layers, storage=int8-retained": {
+   "seconds": 19.55329683297896,
+   "live": 1.9419000148773193,
+   "peak_reserved": 2.250457763671875,
+   "peak_footprint": 2.770297922194004
+  },
+  "28 layers, storage=int8, train_blocks=residual_lm+feat_decoder": {
+   "seconds": 15.628488584014121,
+   "live": 1.8991754055023193,
+   "peak_reserved": 2.2154693603515625,
+   "peak_footprint": 2.8715251311659813
+  },
+  "28 layers, storage=int8, train_blocks=feat_decoder": {
+   "seconds": 15.56165683400468,
+   "live": 1.8869683742523193,
+   "peak_reserved": 2.2021636962890625,
+   "peak_footprint": 2.8743480518460274
+  },
+  "28 layers, storage=bf16": {
+   "seconds": 10.061657707992708,
+   "live": 3.665771245956421,
+   "peak_reserved": 3.687957763671875,
+   "peak_footprint": 3.9599339962005615
+  }
+ },
+ "allocator": {
+  "watermarks 0.15/0.45, keep the cache": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.169057607650757,
+   "swap_before": 5.45263671875,
+   "seconds_all": [
+    2.757579875004012,
+    2.860114875016734,
+    2.9170959999901243,
+    2.9256993340095505
+   ],
+   "after_step": [
+    2.6119384765625,
+    2.6119384765625,
+    2.6119384765625,
+    2.6119384765625
+   ],
+   "seconds": 2.888605437503429,
+   "reserved": 2.61199951171875,
+   "footprint": 3.2989543080329895,
+   "swap": 5.45263671875,
+   "live": 2.3957600593566895,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "watermarks 0.15/0.45, empty it every step": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4,
+    "empty": true
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.1785714626312256,
+   "swap_before": 5.45263671875,
+   "seconds_all": [
+    2.87405429102364,
+    2.869974916015053,
+    2.8798013330087997,
+    2.8538300000072923
+   ],
+   "after_step": [
+    2.5377197265625,
+    2.5377197265625,
+    2.5377197265625,
+    2.5377197265625
+   ],
+   "seconds": 2.8720146035193466,
+   "reserved": 2.6236572265625,
+   "footprint": 3.322437562048435,
+   "swap": 5.45263671875,
+   "live": 2.405151844024658,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "watermarks 0.15/0.45, wait at every layer": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": true,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.1785714626312256,
+   "swap_before": 5.45263671875,
+   "seconds_all": [
+    2.931250416993862,
+    2.935918249975657,
+    2.9333483329974115,
+    2.9485273330064956
+   ],
+   "after_step": [
+    2.6236572265625,
+    2.6236572265625,
+    2.6236572265625,
+    2.6236572265625
+   ],
+   "seconds": 2.9346332914865343,
+   "reserved": 2.6236724853515625,
+   "footprint": 3.33479718118906,
+   "swap": 5.43701171875,
+   "live": 2.4051513671875,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  }
+ },
+ "scaling": {
+  "length 64": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 19,
+    "speech": 20,
+    "reference": 21,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.323780257254839,
+   "between_steps": 2.1838204860687256,
+   "swap_before": 5.43701171875,
+   "seconds_all": [
+    2.4538283750007395,
+    2.433117833978031
+   ],
+   "after_step": [
+    2.4911956787109375,
+    2.4911956787109375
+   ],
+   "seconds": 2.443473104489385,
+   "reserved": 2.5927581787109375,
+   "footprint": 3.3433574065566063,
+   "swap": 5.43701171875,
+   "live": 2.3903558254241943,
+   "counted": 2.325103957206011,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.04401380941271782,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "length 128": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 38,
+    "speech": 43,
+    "reference": 43,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.3342364467680454,
+   "between_steps": 2.1850945949554443,
+   "swap_before": 5.43701171875,
+   "seconds_all": [
+    2.7459869580052327,
+    2.712308292015223
+   ],
+   "after_step": [
+    2.492279052734375,
+    2.492279052734375
+   ],
+   "seconds": 2.729147625010228,
+   "reserved": 2.679779052734375,
+   "footprint": 3.46884573251009,
+   "swap": 5.43701171875,
+   "live": 2.4498910903930664,
+   "counted": 2.3369076885282993,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.05581754073500633,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "length 256": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 76,
+    "speech": 88,
+    "reference": 88,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.355144042521715,
+   "between_steps": 2.1800897121429443,
+   "swap_before": 5.43701171875,
+   "seconds_all": [
+    3.0914792499970645,
+    3.1273845419927966
+   ],
+   "after_step": [
+    2.4923858642578125,
+    2.4923858642578125
+   ],
+   "seconds": 3.1094318959949305,
+   "reserved": 2.6798858642578125,
+   "footprint": 3.5060009509325027,
+   "swap": 5.43701171875,
+   "live": 2.4444398880004883,
+   "counted": 2.360507506877184,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.07941735908389091,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "length 512": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 153,
+    "speech": 177,
+    "reference": 178,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.3969544507563114,
+   "between_steps": 2.1890618801116943,
+   "swap_before": 5.40576171875,
+   "seconds_all": [
+    4.291941584000597,
+    4.3470940419938415
+   ],
+   "after_step": [
+    2.625335693359375,
+    2.625335693359375
+   ],
+   "seconds": 4.319517812997219,
+   "reserved": 2.855804443359375,
+   "footprint": 3.788990519940853,
+   "swap": 5.40576171875,
+   "live": 2.616473913192749,
+   "counted": 2.4076994992792606,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.12660935148596764,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "patches 32": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "patches": 32,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.2460037618875504,
+   "between_steps": 2.1883065700531006,
+   "swap_before": 5.40576171875,
+   "seconds_all": [
+    1.9590298330003861,
+    1.9741594170045573
+   ],
+   "after_step": [
+    2.668609619140625,
+    2.668609619140625
+   ],
+   "seconds": 1.9665946250024717,
+   "reserved": 2.707672119140625,
+   "footprint": 3.61262945830822,
+   "swap": 5.40576171875,
+   "live": 2.3864853382110596,
+   "counted": 2.245939865708351,
+   "counted_at": {
+    "where": "backward:base_lm.1",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0643310546875,
+    "optimizer": 0.134765625,
+    "kept": 0.001297004520893097,
+    "working": 0.021859414875507355
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "patches 256": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "patches": 256,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.4937945045530796,
+   "between_steps": 2.1864259243011475,
+   "swap_before": 5.36669921875,
+   "seconds_all": [
+    3.953798625007039,
+    4.275513291999232
+   ],
+   "after_step": [
+    2.670806884765625,
+    2.670806884765625
+   ],
+   "seconds": 4.1146559585031355,
+   "reserved": 3.036041259765625,
+   "footprint": 3.9750562384724617,
+   "swap": 5.35888671875,
+   "live": 2.7912967205047607,
+   "counted": 2.4971295036375523,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.09392040595412254,
+    "working": 0.24475670605897903
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "patches 512": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "patches": 512,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.802487913519144,
+   "between_steps": 2.2054269313812256,
+   "swap_before": 5.35107421875,
+   "seconds_all": [
+    6.4794458329852205,
+    6.49433095799759
+   ],
+   "after_step": [
+    2.6712799072265625,
+    2.6712799072265625
+   ],
+   "seconds": 6.486888395491405,
+   "reserved": 3.3861236572265625,
+   "footprint": 4.356815904378891,
+   "swap": 5.35107421875,
+   "live": 2.900036573410034,
+   "counted": 2.8058229126036167,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.15837591513991356,
+    "working": 0.48899460583925247
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "batch 2": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "batch": 2,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.5197789669036865,
+   "between_steps": 2.205491781234741,
+   "swap_before": 5.35107421875,
+   "seconds_all": [
+    4.593727916013449,
+    4.679290749976644
+   ],
+   "after_step": [
+    2.5650177001953125,
+    2.5650177001953125
+   ],
+   "seconds": 4.636509332995047,
+   "reserved": 3.0923614501953125,
+   "footprint": 4.096119537949562,
+   "swap": 5.31982421875,
+   "live": 2.862581253051758,
+   "counted": 2.526512861251831,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.12330375611782074,
+    "working": 0.24475671350955963
+   },
+   "operators": 33306,
+   "backward_operators": 20667
+  },
+  "batch 4": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "batch": 4,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 2.880441293120384,
+   "between_steps": 2.200612783432007,
+   "swap_before": 5.322998046875,
+   "seconds_all": [
+    9.16180170798907,
+    9.681611707987031
+   ],
+   "after_step": [
+    2.7001190185546875,
+    2.7001190185546875
+   ],
+   "seconds": 9.42170670798805,
+   "reserved": 3.5282440185546875,
+   "footprint": 4.565785065293312,
+   "swap": 5.57757568359375,
+   "live": 3.028838634490967,
+   "counted": 2.8939729779958725,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.24652596563100815,
+    "working": 0.48899462074041367
+   },
+   "operators": 33490,
+   "backward_operators": 20721
+  }
+ },
+ "retained": {
+  "int8-retained, recompute": {
+   "settings": {
+    "storage": "int8-retained",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "empty": true
+   },
+   "predicted": 2.2820747531950474,
+   "between_steps": 2.078756093978882,
+   "swap_before": 5.52288818359375,
+   "seconds_all": [
+    2.471600250020856,
+    2.441764749994036,
+    2.527132375020301
+   ],
+   "after_step": [
+    2.5377197265625,
+    2.5377197265625,
+    2.5377197265625
+   ],
+   "seconds": 2.471600250020856,
+   "reserved": 2.6002197265625,
+   "footprint": 3.149967424571514,
+   "swap": 5.52288818359375,
+   "live": 2.400143623352051,
+   "counted": 2.28809529915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.0,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.14973736554384232
+   },
+   "operators": 31182,
+   "backward_operators": 19301
+  }
+ },
+ "blocks": {
+  "residual_lm + feat_decoder": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "empty": true
+   },
+   "predicted": 2.1919276863336563,
+   "between_steps": 2.0431039333343506,
+   "swap_before": 5.49945068359375,
+   "seconds_all": [
+    1.826583334011957,
+    1.8207825840217993,
+    1.8394362919789273
+   ],
+   "after_step": [
+    2.3056640625,
+    2.3056640625,
+    2.3056640625
+   ],
+   "seconds": 1.826583334011957,
+   "reserved": 2.3720703125,
+   "footprint": 3.0764964893460274,
+   "swap": 5.49945068359375,
+   "live": 2.2450780868530273,
+   "counted": 2.192474141716957,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.024658203125,
+    "gradients": 0.0,
+    "optimizer": 0.04931640625,
+    "kept": 0.03955782204866409,
+    "working": 0.12263775616884232
+   },
+   "operators": 16845,
+   "backward_operators": 8374
+  },
+  "feat_decoder": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "empty": true
+   },
+   "predicted": 2.148590937256813,
+   "between_steps": 2.006498098373413,
+   "swap_before": 5.48382568359375,
+   "seconds_all": [
+    1.7075852080015466,
+    1.7744159580033738,
+    1.7316771660116501
+   ],
+   "after_step": [
+    2.2744140625,
+    2.2744140625,
+    2.2744140625
+   ],
+   "seconds": 1.7316771660116501,
+   "reserved": 2.3095703125,
+   "footprint": 3.0161327198147774,
+   "swap": 5.48382568359375,
+   "live": 2.200134754180908,
+   "counted": 2.148527041077614,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.012451171875,
+    "gradients": 0.0,
+    "optimizer": 0.02490234375,
+    "kept": 0.03223181515932083,
+    "working": 0.12263775616884232
+   },
+   "operators": 12435,
+   "backward_operators": 5133
+  }
+ },
+ "full": {
+  "int8, store": {
+   "settings": {
+    "storage": "int8",
+    "recompute": false,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 3.8719460144639015,
+   "between_steps": 2.217122793197632,
+   "swap_before": 5.48382568359375,
+   "seconds_all": [
+    2.08097741601523,
+    1.9766127499751747
+   ],
+   "after_step": [
+    2.7681884765625,
+    2.7681884765625
+   ],
+   "seconds": 2.0287950829952024,
+   "reserved": 4.3892822265625,
+   "footprint": 5.074100814759731,
+   "swap": 5.48382568359375,
+   "live": 4.19719672203064,
+   "counted": 3.8731452859938145,
+   "counted_at": {
+    "where": "backward",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 1.6797807775437832,
+    "working": 0.0349121168255806
+   },
+   "operators": 21618,
+   "backward_operators": 9009
+  }
+ },
+ "bf16": {
+  "bf16, recompute": {
+   "settings": {
+    "storage": "bf16",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 2,
+    "empty": true
+   },
+   "predicted": 3.981531921774149,
+   "between_steps": 3.8024137020111084,
+   "swap_before": 8.6195068359375,
+   "seconds_all": [
+    1.8381667500070762,
+    1.9139260829833802
+   ],
+   "after_step": [
+    3.9595947265625,
+    3.9595947265625
+   ],
+   "seconds": 1.8760464164952282,
+   "reserved": 4.2525634765625,
+   "footprint": 4.695255398750305,
+   "swap": 8.567138671875,
+   "live": 4.037856340408325,
+   "counted": 3.9875524677336216,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 3.5983880758285522,
+    "scratch": 0.0,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12532330304384232
+   },
+   "operators": 27787,
+   "backward_operators": 17621
+  }
+ }
+}

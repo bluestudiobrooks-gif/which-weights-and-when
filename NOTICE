@@ -1,0 +1,13 @@
+Low-memory LoRA training for VoxCPM2
+Copyright 2026 Jorge Luis Peña Sánchez, Blue Studio Lab
+
+This product includes a file from VoxCPM2 (https://huggingface.co/openbmb/VoxCPM2),
+Copyright OpenBMB, licensed under the Apache License, Version 2.0:
+
+    lowmem_lora/voxcpm2_config.json   configuration of the released model, unmodified
+
+It uses, and does not include, the `voxcpm` package (https://github.com/OpenBMB/VoxCPM,
+Apache-2.0).  The training objective in lowmem_lora/objective.py was written for this
+project and follows the one published by OpenBMB in that package.
+
+No model weights and no recordings are distributed here.

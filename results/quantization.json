@@ -1,0 +1,18 @@
+{
+ "about": "Relative Frobenius error of the matrices kept in 8 bits.",
+ "group": 64,
+ "matrices": 343,
+ "weights": 1910702080,
+ "median": 0.006402181900758857,
+ "largest": 0.009962266093699983,
+ "largest_in": "base_lm.layers.0.self_attn.k_proj",
+ "smallest": 0.0061611045741115636,
+ "all_together": 0.006403206130640649,
+ "weights_over_the_bound": 0,
+ "groups_of_zeros": 0,
+ "by_block": {
+  "base_lm": 0.0063765833687935685,
+  "residual_lm": 0.0064144466489858346,
+  "feat_decoder": 0.00642805143704123
+ }
+}

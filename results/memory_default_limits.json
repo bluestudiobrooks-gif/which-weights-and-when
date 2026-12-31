@@ -1,0 +1,168 @@
+{
+ "machine": {
+  "torch": "2.9.1",
+  "system": "macOS-27.0-arm64-arm-64bit",
+  "device": "mps",
+  "recommended_max": 11.840011596679688,
+  "low_watermark": "1.4",
+  "high_watermark": "1.7"
+ },
+ "loading": {
+  "28 layers, storage=int8": {
+   "seconds": 20.238520625018282,
+   "live": 1.9419000148773193,
+   "peak_reserved": 2.250457763671875,
+   "peak_footprint": 2.771640717983246
+  }
+ },
+ "allocator": {
+  "watermarks 1.4/1.7, keep the cache": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.169057607650757,
+   "swap_before": 4.8504638671875,
+   "seconds_all": [
+    2.977917750016786,
+    3.126187874993775,
+    3.275764624995645,
+    3.6196244999882765
+   ],
+   "after_step": [
+    3.6002197265625,
+    3.6002197265625,
+    3.6002197265625,
+    3.6002197265625
+   ],
+   "seconds": 3.20097624999471,
+   "reserved": 3.600341796875,
+   "footprint": 4.546299479901791,
+   "swap": 4.8504638671875,
+   "live": 2.4098784923553467,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "watermarks 1.4/1.7, empty it every step": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": false,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4,
+    "empty": true
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.1785714626312256,
+   "swap_before": 4.8504638671875,
+   "seconds_all": [
+    3.2788348750036675,
+    3.8340330419887323,
+    3.4246206249808893,
+    3.3172210410120897
+   ],
+   "after_step": [
+    2.5377197265625,
+    2.5377197265625,
+    2.5377197265625,
+    2.5377197265625
+   ],
+   "seconds": 3.3709208329964895,
+   "reserved": 3.6002197265625,
+   "footprint": 4.555454775691032,
+   "swap": 4.8426513671875,
+   "live": 2.4193923473358154,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  },
+  "watermarks 1.4/1.7, wait at every layer": {
+   "settings": {
+    "storage": "int8",
+    "recompute": true,
+    "wait_per_layer": true,
+    "blocks": [
+     "base_lm",
+     "residual_lm",
+     "feat_decoder"
+    ],
+    "text": 42,
+    "speech": 51,
+    "reference": 51,
+    "steps": 4
+   },
+   "predicted": 2.3394478000700474,
+   "between_steps": 2.1785714626312256,
+   "swap_before": 4.8426513671875,
+   "seconds_all": [
+    3.280740957998205,
+    3.3613892080029473,
+    3.3044445830164477,
+    3.4017085419909563
+   ],
+   "after_step": [
+    3.6002197265625,
+    3.6002197265625,
+    3.6002197265625,
+    3.6002197265625
+   ],
+   "seconds": 3.3329168955096975,
+   "reserved": 3.6002349853515625,
+   "footprint": 4.314579531550407,
+   "swap": 4.8426513671875,
+   "live": 2.4193835258483887,
+   "counted": 2.34278279915452,
+   "counted_at": {
+    "where": "backward:feat_decoder.11",
+    "frozen": 1.8745168447494507,
+    "scratch": 0.081787109375,
+    "trainable": 0.0673828125,
+    "gradients": 0.0,
+    "optimizer": 0.134765625,
+    "kept": 0.061692651361227036,
+    "working": 0.12263775616884232
+   },
+   "operators": 33159,
+   "backward_operators": 20597
+  }
+ }
+}

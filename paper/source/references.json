@@ -1,0 +1,635 @@
+{
+ "lora": {
+  "arxiv": "2106.09685",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "authors": [
+   "Edward J. Hu",
+   "Yelong Shen",
+   "Phillip Wallis",
+   "Zeyuan Allen-Zhu",
+   "Yuanzhi Li",
+   "Shean Wang",
+   "Lu Wang",
+   "Weizhu Chen"
+  ],
+  "year": 2021,
+  "venue": "",
+  "comment": "Draft V2 includes better baselines, experiments on GLUE, and more on adapter latency"
+ },
+ "qlora": {
+  "arxiv": "2305.14314",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "authors": [
+   "Tim Dettmers",
+   "Artidoro Pagnoni",
+   "Ari Holtzman",
+   "Luke Zettlemoyer"
+  ],
+  "year": 2023,
+  "venue": "",
+  "comment": "Extended NeurIPS submission"
+ },
+ "llmint8": {
+  "arxiv": "2208.07339",
+  "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+  "authors": [
+   "Tim Dettmers",
+   "Mike Lewis",
+   "Younes Belkada",
+   "Luke Zettlemoyer"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": "Published at NeurIPS 2022. Camera-ready version"
+ },
+ "adam8bit": {
+  "arxiv": "2110.02861",
+  "title": "8-bit Optimizers via Block-wise Quantization",
+  "authors": [
+   "Tim Dettmers",
+   "Mike Lewis",
+   "Sam Shleifer",
+   "Luke Zettlemoyer"
+  ],
+  "year": 2021,
+  "venue": "",
+  "comment": "ICLR2022 spotlight version"
+ },
+ "checkpointing": {
+  "arxiv": "1604.06174",
+  "title": "Training Deep Nets with Sublinear Memory Cost",
+  "authors": [
+   "Tianqi Chen",
+   "Bing Xu",
+   "Chiyuan Zhang",
+   "Carlos Guestrin"
+  ],
+  "year": 2016,
+  "venue": "",
+  "comment": ""
+ },
+ "checkmate": {
+  "arxiv": "1910.02653",
+  "title": "Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization",
+  "authors": [
+   "Paras Jain",
+   "Ajay Jain",
+   "Aniruddha Nrusimha",
+   "Amir Gholami",
+   "Pieter Abbeel",
+   "Kurt Keutzer",
+   "Ion Stoica",
+   "Joseph E. Gonzalez"
+  ],
+  "year": 2019,
+  "venue": "",
+  "comment": "In Proceedings of 3rd Conference Machine Learning and Systems 2020 (MLSys 2020)"
+ },
+ "selective": {
+  "arxiv": "2205.05198",
+  "title": "Reducing Activation Recomputation in Large Transformer Models",
+  "authors": [
+   "Vijay Korthikanti",
+   "Jared Casper",
+   "Sangkug Lym",
+   "Lawrence McAfee",
+   "Michael Andersch",
+   "Mohammad Shoeybi",
+   "Bryan Catanzaro"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": ""
+ },
+ "zerooffload": {
+  "arxiv": "2101.06840",
+  "title": "ZeRO-Offload: Democratizing Billion-Scale Model Training",
+  "authors": [
+   "Jie Ren",
+   "Samyam Rajbhandari",
+   "Reza Yazdani Aminabadi",
+   "Olatunji Ruwase",
+   "Shuangyan Yang",
+   "Minjia Zhang",
+   "Dong Li",
+   "Yuxiong He"
+  ],
+  "year": 2021,
+  "venue": "",
+  "comment": ""
+ },
+ "zeroinfinity": {
+  "arxiv": "2104.07857",
+  "title": "ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning",
+  "authors": [
+   "Samyam Rajbhandari",
+   "Olatunji Ruwase",
+   "Jeff Rasley",
+   "Shaden Smith",
+   "Yuxiong He"
+  ],
+  "year": 2021,
+  "venue": "",
+  "comment": ""
+ },
+ "flexgen": {
+  "arxiv": "2303.06865",
+  "title": "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU",
+  "authors": [
+   "Ying Sheng",
+   "Lianmin Zheng",
+   "Binhang Yuan",
+   "Zhuohan Li",
+   "Max Ryabinin",
+   "Daniel Y. Fu",
+   "Zhiqiang Xie",
+   "Beidi Chen",
+   "Clark Barrett",
+   "Joseph E. Gonzalez",
+   "Percy Liang",
+   "Christopher Ré",
+   "Ion Stoica",
+   "Ce Zhang"
+  ],
+  "year": 2023,
+  "venue": "",
+  "comment": ""
+ },
+ "lohan": {
+  "arxiv": "2403.06504",
+  "title": "LoHan: Low-Cost High-Performance Framework to Fine-Tune 100B Model on a Consumer GPU",
+  "authors": [
+   "Changyue Liao",
+   "Mo Sun",
+   "Zihan Yang",
+   "Jun Xie",
+   "Kaiqi Chen",
+   "Binhang Yuan",
+   "Fei Wu",
+   "Zeke Wang"
+  ],
+  "year": 2024,
+  "venue": "",
+  "comment": ""
+ },
+ "lspoffload": {
+  "arxiv": "2406.10181",
+  "title": "Practical offloading for fine-tuning LLM on commodity GPU via learned sparse projectors",
+  "authors": [
+   "Siyuan Chen",
+   "Zhuofeng Wang",
+   "Zelong Guan",
+   "Yudong Liu",
+   "Phillip B. Gibbons"
+  ],
+  "year": 2024,
+  "venue": "",
+  "comment": ""
+ },
+ "poet": {
+  "arxiv": "2207.07697",
+  "title": "POET: Training Neural Networks on Tiny Devices with Integrated Rematerialization and Paging",
+  "authors": [
+   "Shishir G. Patil",
+   "Paras Jain",
+   "Prabal Dutta",
+   "Ion Stoica",
+   "Joseph E. Gonzalez"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": "Proceedings of the 39th International Conference on Machine Learning 2022 (ICML 2022)"
+ },
+ "tiny256": {
+  "arxiv": "2206.15472",
+  "title": "On-Device Training Under 256KB Memory",
+  "authors": [
+   "Ji Lin",
+   "Ligeng Zhu",
+   "Wei-Ming Chen",
+   "Wei-Chen Wang",
+   "Chuang Gan",
+   "Song Han"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": "NeurIPS 2022"
+ },
+ "pocketllm": {
+  "arxiv": "2407.01031",
+  "title": "PocketLLM: Enabling On-Device Fine-Tuning for Personalized LLMs",
+  "authors": [
+   "Dan Peng",
+   "Zhihui Fu",
+   "Jun Wang"
+  ],
+  "year": 2024,
+  "venue": "",
+  "comment": "Accepted to the ACL 2024 Workshop on Privacy in Natural Language Processing (PrivateNLP)"
+ },
+ "mobilefinetuner": {
+  "arxiv": "2512.08211",
+  "title": "MobileFineTuner: A Mobile-Native Framework for On-Device LLM Fine-Tuning in Real-World Embedded AI Applications",
+  "authors": [
+   "Jiaxiang Geng",
+   "Lunyu Zhao",
+   "Yiyi Lu",
+   "Bing Luo"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": "26 pages, accepted by Sensys2027"
+ },
+ "dbouk": {
+  "arxiv": "2606.19528",
+  "title": "Techniques for Peak Memory Reduction for LoRA Fine-tuning of LLMs on Edge Devices",
+  "authors": [
+   "Hassan Dbouk",
+   "Matthias Reisser",
+   "Prathamesh Mandke",
+   "Likhita Arun Navali",
+   "Christos Louizos"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": "Hassan Dbouk and Matthias Reisser contributed equally to this work"
+ },
+ "pact": {
+  "arxiv": "2610.25048",
+  "title": "PACT: NVFP4 Data-Flow LoRA Fine-Tuning on Consumer GPUs",
+  "authors": [
+   "Lei Gao",
+   "Hossein Entezari Zarch",
+   "Chaoyi Jiang",
+   "Murali Annavaram"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": ""
+ },
+ "ladder": {
+  "arxiv": "2512.14237",
+  "title": "Ladder Up, Memory Down: Low-Cost Fine-Tuning With Side Nets",
+  "authors": [
+   "Estelle Zheng",
+   "Nathan Cerisara",
+   "Sébastien Warichet",
+   "Emmanuel Helbert",
+   "Christophe Cerisara"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": "24 pages, 20 figures"
+ },
+ "llmem": {
+  "arxiv": "2404.10933",
+  "title": "LLMem: Estimating GPU Memory Usage for Fine-Tuning Pre-Trained LLMs",
+  "authors": [
+   "Taeho Kim",
+   "Yanming Wang",
+   "Vatshank Chaturvedi",
+   "Lokesh Gupta",
+   "Seyeon Kim",
+   "Yongin Kwon",
+   "Sangtae Ha"
+  ],
+  "year": 2024,
+  "venue": "",
+  "comment": "9 pages, 9 figures, accepted to IJCAI 2024"
+ },
+ "lorafa": {
+  "arxiv": "2308.03303",
+  "title": "LoRA-FA: Efficient and Effective Low Rank Representation Fine-tuning",
+  "authors": [
+   "Longteng Zhang",
+   "Lin Zhang",
+   "Shaohuai Shi",
+   "Xiaowen Chu",
+   "Bo Li"
+  ],
+  "year": 2023,
+  "venue": "",
+  "comment": ""
+ },
+ "hubner": {
+  "arxiv": "2502.05317",
+  "title": "Apple vs. Oranges: Evaluating the Apple Silicon M-Series SoCs for HPC Performance and Efficiency",
+  "authors": [
+   "Paul Hübner",
+   "Andong Hu",
+   "Ivy Peng",
+   "Stefano Markidis"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": "Incorporate reviewer feedback"
+ },
+ "feng": {
+  "arxiv": "2501.14925",
+  "title": "Profiling Apple Silicon Performance for ML Training",
+  "authors": [
+   "Dahua Feng",
+   "Zhiming Xu",
+   "Rongxiang Wang",
+   "Felix Xiaozhu Lin"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": ""
+ },
+ "benazir": {
+  "arxiv": "2508.08531",
+  "title": "Profiling Large Language Model Inference on Apple Silicon: A Quantization Perspective",
+  "authors": [
+   "Afsara Benazir",
+   "Felix Xiaozhu Lin"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": ""
+ },
+ "rdma": {
+  "arxiv": "2609.18066",
+  "title": "Towards Training Private LLMs: Exploring Fine-Tuning Language Models on Apple Silicon with RDMA over Thunderbolt",
+  "authors": [
+   "En-Ming Huang",
+   "Yao-Ting Hsieh",
+   "Hsiang-Yu Tsou",
+   "Mu-Chi Chen",
+   "Shih-Hao Hung",
+   "H. T. Kung"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": "8 pages, 13 figures, accepted by ACM RACS'26"
+ },
+ "voxcpm": {
+  "arxiv": "2509.24650",
+  "title": "VoxCPM: Tokenizer-Free TTS for Context-Aware Speech Generation and True-to-Life Voice Cloning",
+  "authors": [
+   "Yixuan Zhou",
+   "Guoyang Zeng",
+   "Xin Liu",
+   "Xiang Li",
+   "Renjie Yu",
+   "Ziyang Wang",
+   "Runchuan Ye",
+   "Weiyue Sun",
+   "Jiancheng Gui",
+   "Kehan Li",
+   "Zhiyong Wu",
+   "Zhiyuan Liu"
+  ],
+  "year": 2025,
+  "venue": "",
+  "comment": "Technical Report"
+ },
+ "voxcpm2": {
+  "arxiv": "2606.06928",
+  "title": "VoxCPM2 Technical Report",
+  "authors": [
+   "Yixuan Zhou",
+   "Guoyang Zeng",
+   "Xin Liu",
+   "Xiang Li",
+   "Renjie Yu",
+   "Jiancheng Gui",
+   "Jiaheng Wu",
+   "Ziyang Wang",
+   "Xudong Shen",
+   "Runchuan Ye",
+   "Zhisheng Zhang",
+   "Jiuyang Zhou",
+   "Bingsong Bai",
+   "Weiyue Sun",
+   "Mengyuan Deng",
+   "Qundong Shi",
+   "Zhiyong Wu",
+   "Zhiyuan Liu"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": "The technical report of VoxCPM2, a TTS foundation model (GitHub: https://github.com/OpenBMB/VoxCPM)"
+ },
+ "khmer": {
+  "arxiv": "2606.26618",
+  "title": "Closing the Quality Gap in Low-Resource Text-to-Speech: LoRA Fine-Tuning of VoxCPM2 for Khmer and Korean",
+  "authors": [
+   "Phannet Pov",
+   "Hyun Woo Park",
+   "Voneat Pen",
+   "Sovandara Chhoun",
+   "Wan-Sup Cho",
+   "Saksonita Khoeurn"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": "conference"
+ },
+ "voicetailor": {
+  "arxiv": "2408.14739",
+  "title": "VoiceTailor: Lightweight Plug-In Adapter for Diffusion-Based Personalized Text-to-Speech",
+  "authors": [
+   "Heeseung Kim",
+   "Sang-gil Lee",
+   "Jiheum Yeom",
+   "Che Hyun Lee",
+   "Sungwon Kim",
+   "Sungroh Yoon"
+  ],
+  "year": 2024,
+  "venue": "",
+  "comment": "INTERSPEECH 2024"
+ },
+ "purwar": {
+  "arxiv": "2603.10904",
+  "title": "When Fine-Tuning Fails and when it Generalises: Role of Data Diversity and Mixed Training in LLM-based TTS",
+  "authors": [
+   "Anupam Purwar",
+   "Aditya Choudhary"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": "We finetune the Qwen 0.5B backbone in an LLM TTS with LoRA to raise MOS speaker similarity and SNR. It works best with diverse training audio with uniform data it can amplify noise so tune decoding and use GGUF quantization for low latency stable quality"
+ },
+ "decodability": {
+  "arxiv": "2610.29345",
+  "title": "Decodability Is Not Controllability: Local and Anisotropic Speaker Control in Continuous-Latent TTS",
+  "authors": [
+   "Yuanzhong Zheng",
+   "Wei Huang",
+   "Ming Ma",
+   "Kailun Jin",
+   "Youhai Jiang"
+  ],
+  "year": 2026,
+  "venue": "",
+  "comment": ""
+ },
+ "flowmatching": {
+  "arxiv": "2210.02747",
+  "title": "Flow Matching for Generative Modeling",
+  "authors": [
+   "Yaron Lipman",
+   "Ricky T. Q. Chen",
+   "Heli Ben-Hamu",
+   "Maximilian Nickel",
+   "Matt Le"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": ""
+ },
+ "dit": {
+  "arxiv": "2212.09748",
+  "title": "Scalable Diffusion Models with Transformers",
+  "authors": [
+   "William Peebles",
+   "Saining Xie"
+  ],
+  "year": 2022,
+  "venue": "",
+  "comment": "Code, project page and videos available at https://www.wpeebles.com/DiT"
+ },
+ "adamw": {
+  "arxiv": "1711.05101",
+  "title": "Decoupled Weight Decay Regularization",
+  "authors": [
+   "Ilya Loshchilov",
+   "Frank Hutter"
+  ],
+  "year": 2017,
+  "venue": "",
+  "comment": "Published as a conference paper at ICLR 2019"
+ },
+ "pytorch": {
+  "arxiv": "1912.01703",
+  "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+  "authors": [
+   "Adam Paszke",
+   "Sam Gross",
+   "Francisco Massa",
+   "Adam Lerer",
+   "James Bradbury",
+   "Gregory Chanan",
+   "Trevor Killeen",
+   "Zeming Lin",
+   "Natalia Gimelshein",
+   "Luca Antiga",
+   "Alban Desmaison",
+   "Andreas Köpf",
+   "Edward Yang",
+   "Zach DeVito",
+   "Martin Raison",
+   "Alykhan Tejani",
+   "Sasank Chilamkurthy",
+   "Benoit Steiner",
+   "Lu Fang",
+   "Junjie Bai",
+   "Soumith Chintala"
+  ],
+  "year": 2019,
+  "venue": "",
+  "comment": "12 pages, 3 figures, NeurIPS 2019"
+ },
+ "bfloat16": {
+  "arxiv": "1905.12322",
+  "title": "A Study of BFLOAT16 for Deep Learning Training",
+  "authors": [
+   "Dhiraj Kalamkar",
+   "Dheevatsa Mudigere",
+   "Naveen Mellempudi",
+   "Dipankar Das",
+   "Kunal Banerjee",
+   "Sasikanth Avancha",
+   "Dharma Teja Vooturi",
+   "Nataraj Jammalamadaka",
+   "Jianyu Huang",
+   "Hector Yuen",
+   "Jiyan Yang",
+   "Jongsoo Park",
+   "Alexander Heinecke",
+   "Evangelos Georganas",
+   "Sudarshan Srinivasan",
+   "Abhisek Kundu",
+   "Misha Smelyanskiy",
+   "Bharat Kaul",
+   "Pradeep Dubey"
+  ],
+  "year": 2019,
+  "venue": "",
+  "comment": ""
+ },
+ "ecapa": {
+  "arxiv": "2005.07143",
+  "title": "ECAPA-TDNN: Emphasized Channel Attention, Propagation and Aggregation in TDNN Based Speaker Verification",
+  "authors": [
+   "Brecht Desplanques",
+   "Jenthe Thienpondt",
+   "Kris Demuynck"
+  ],
+  "year": 2020,
+  "venue": "",
+  "comment": "proceedings of INTERSPEECH 2020"
+ },
+ "selsam": {
+  "arxiv": "1706.08605",
+  "title": "Developing Bug-Free Machine Learning Systems With Formal Mathematics",
+  "authors": [
+   "Daniel Selsam",
+   "Percy Liang",
+   "David L. Dill"
+  ],
+  "year": 2017,
+  "venue": "",
+  "comment": "To appear at the Thirty-fourth International Conference on Machine Learning (ICML) 2017"
+ },
+ "revolve": {
+  "doi": "10.1145/347837.347846",
+  "title": "Algorithm 799: revolve",
+  "authors": [
+   "Andreas Griewank",
+   "Andrea Walther"
+  ],
+  "year": 2000,
+  "venue": "ACM Transactions on Mathematical Software",
+  "pages": "19-45"
+ },
+ "dnnmem": {
+  "doi": "10.1145/3368089.3417050",
+  "title": "Estimating GPU memory consumption of deep learning models",
+  "authors": [
+   "Yanjie Gao",
+   "Yu Liu",
+   "Hongyu Zhang",
+   "Zhengxian Li",
+   "Yonghao Zhu",
+   "Haoxiang Lin",
+   "Mao Yang"
+  ],
+  "year": 2020,
+  "venue": "Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
+  "pages": "1342-1352"
+ },
+ "lean4": {
+  "doi": "10.1007/978-3-030-79876-5_37",
+  "title": "The Lean 4 Theorem Prover and Programming Language",
+  "authors": [
+   "Leonardo de Moura",
+   "Sebastian Ullrich"
+  ],
+  "year": 2021,
+  "venue": "Lecture Notes in Computer Science",
+  "pages": "625-635"
+ },
+ "mathlib": {
+  "doi": "10.1145/3372885.3373824",
+  "title": "The lean mathematical library",
+  "authors": [
+   "The mathlib Community"
+  ],
+  "year": 2020,
+  "venue": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+  "pages": "367-381"
+ }
+}

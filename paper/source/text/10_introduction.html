@@ -1,0 +1,17 @@
+<h2 id="introduction">Introduction</h2>
+<p>There are good reasons to adapt a pretrained model on one's own computer: a voice, a medical record or a family archive never has to leave it. The obstacle is memory. VoxCPM2 [@voxcpm2] is an open text-to-speech model with {{millions(total, 0)}} parameters. In 16-bit numbers its weights take {{gib(2 * total)}} GiB, and its documentation estimates about 20 GB of GPU memory to train a low-rank adapter with batches of 16 utterances.<sup><a href="#note:guide">a</a></sup> The computer used here is a Mac mini with an M4 chip and 16 GB of memory, shared by the CPU, the GPU, the operating system and every open program.</p>
+<p>The individual remedies are well known: train a low-rank update instead of the weights [@lora], keep the frozen weights in few bits [@llmint8;@qlora] and recompute activations instead of storing them [@revolve;@checkpointing]. We used them, and our first three attempts still failed, each for a different reason ({@sec:attempts}). With 16-bit weights and stored activations, the machine began to swap. With weights in 8 bits, memory did not go down, because automatic differentiation kept a 16-bit copy of every matrix it had expanded. Without those copies, the run stopped with an error when it held {{n(case["attempts"][2]["reserved_gib"], 1)}} GiB on the GPU, although by our count its tensors needed {{peak("int8, store", 1)}} GiB.</p>
+<p>Each failure happened at a different level, and we use those levels to organize the paper:</p>
+<ul>
+<li><b>Stored.</b> Which weights are on the device, and in which format.</li>
+<li><b>Retained.</b> What automatic differentiation keeps between the forward and the backward pass.</li>
+<li><b>Reserved.</b> What the process holds on the GPU without any tensor using it.</li>
+</ul>
+<p>A saving at one level can be lost at the next. The useful question is then not only how small the weights can be, but <i>which weights are used, and when</i>. Our contributions are:</p>
+<ol>
+<li>An account, at the three levels, of the memory of a training step for a complete speech model, with cases in which the saving of one level is cancelled by the next ({@sec:method, @sec:experiments}).</li>
+<li>A memory plan for VoxCPM2 whose live peak is {{peak("int8, recompute")}} GiB: what is computed once, what is stored in 8 bits, what is trained, what is recomputed, how many examples the diffusion decoder sees, and where to put the limits of the allocator so that the process does not hold much more ({@sec:method}).</li>
+<li>Two ways to predict the peak without a GPU, a replay of the real program on tensors without data and a closed formula ({@sec:model}), compared with measurements on the device ({@sec:experiments}).</li>
+<li>A case study with one voice, including which blocks are worth adapting. The two smaller blocks hold {{percent(parameters("residual_lm") + parameters("feat_decoder"), on_device, 0)}}% of the frozen weights on the device and gave {{share("first")}}% and {{share("second")}}% of the reduction of the held-out loss in two runs ({@sec:blocks, @sec:voice}).</li>
+</ol>
+<p>None of the techniques is new. {@sec:related} says what already existed, and {@sec:retained} says which of our own pieces turned out to be unnecessary for the peak.</p>

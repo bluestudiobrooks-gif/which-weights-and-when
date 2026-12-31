@@ -1,0 +1,14 @@
+# Versions used for every result in the paper (Python 3.12, macOS 27).
+torch==2.9.1
+voxcpm==2.0.3
+safetensors==0.8.0
+transformers==5.27.1
+numpy==2.5.5
+
+# lowmem_lora.frontend reads recordings with these.
+librosa==1.0.1
+soundfile==0.14.0
+
+# Figures and tests.
+matplotlib==3.11.2
+pytest>=8

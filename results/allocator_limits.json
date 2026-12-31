@@ -1,0 +1,156 @@
+{
+ "low": {
+  "low 1.4, high 0.45": {
+   "low": 16.576016235351563,
+   "high": 5.32800521850586,
+   "swap_before": 6.70941162109375,
+   "seconds": 3.551667332998477,
+   "finished": true,
+   "reserved": 3.6002349853515625
+  },
+  "low 0.3, high 0.45": {
+   "low": 3.5520034790039063,
+   "high": 5.32800521850586,
+   "swap_before": 5.81976318359375,
+   "seconds": 3.4320314170036,
+   "finished": true,
+   "reserved": 3.6002349853515625
+  },
+  "low 0.25, high 0.45": {
+   "low": 2.960002899169922,
+   "high": 5.32800521850586,
+   "swap_before": 6.32220458984375,
+   "seconds": 3.2953177909948863,
+   "finished": true,
+   "reserved": 3.60028076171875
+  },
+  "low 0.22, high 0.45": {
+   "low": 2.604802551269531,
+   "high": 5.32800521850586,
+   "swap_before": 5.86126708984375,
+   "seconds": 2.8085818339895923,
+   "finished": true,
+   "reserved": 3.6002349853515625
+  },
+  "low 0.2, high 0.45": {
+   "low": 2.3680023193359374,
+   "high": 5.32800521850586,
+   "swap_before": 5.78314208984375,
+   "seconds": 2.789916292007547,
+   "finished": true,
+   "reserved": 3.6002197265625
+  },
+  "low 0.18, high 0.45": {
+   "low": 2.1312020874023436,
+   "high": 5.32800521850586,
+   "swap_before": 5.72845458984375,
+   "seconds": 2.7072717089904472,
+   "finished": true,
+   "reserved": 2.6119537353515625
+  },
+  "low 0.15, high 0.45": {
+   "low": 1.7760017395019532,
+   "high": 5.32800521850586,
+   "swap_before": 5.71282958984375,
+   "seconds": 2.6892610419890843,
+   "finished": true,
+   "reserved": 2.6119537353515625
+  },
+  "low 0.1, high 0.45": {
+   "low": 1.1840011596679687,
+   "high": 5.32800521850586,
+   "swap_before": 5.68939208984375,
+   "seconds": 2.7027604590111878,
+   "finished": true,
+   "reserved": 2.6119537353515625
+  }
+ },
+ "high": {
+  "low 1.4, high 0.4": {
+   "low": 16.576016235351563,
+   "high": 4.736004638671875,
+   "swap_before": 4.8426513671875,
+   "seconds": 3.0454126250115223,
+   "finished": true,
+   "reserved": 3.6002197265625
+  },
+  "low 1.4, high 0.35": {
+   "low": 16.576016235351563,
+   "high": 4.144004058837891,
+   "swap_before": 4.8348388671875,
+   "seconds": 3.078282542002853,
+   "finished": true,
+   "reserved": 3.6002197265625
+  },
+  "low 1.4, high 0.3": {
+   "low": 16.576016235351563,
+   "high": 3.5520034790039063,
+   "swap_before": 4.8114013671875,
+   "finished": false,
+   "error": "MPS backend out of memory (MPS allocated: 2.52 GiB, other allocations: 1.03 GiB, max allowed: 3.55 GiB). Tried to allocate 256.00 KiB on private pool.",
+   "reserved": 3.5533447265625
+  },
+  "low 1.4, high 0.25": {
+   "low": 16.576016235351563,
+   "high": 2.960002899169922,
+   "swap_before": 6.51361083984375,
+   "finished": false,
+   "error": "MPS backend out of memory (MPS allocated: 3.30 GiB, other allocations: 22.41 MiB, max allowed: 2.96 GiB). Tried to allocate 11.00 MiB on private pool.",
+   "reserved": 3.342193603515625
+  },
+  "low 0.175, high 0.35": {
+   "low": 2.0720020294189454,
+   "high": 4.144004058837891,
+   "swap_before": 6.40423583984375,
+   "seconds": 2.962895957985893,
+   "finished": true,
+   "reserved": 2.6119384765625
+  },
+  "low 0.15, high 0.3": {
+   "low": 1.7760017395019532,
+   "high": 3.5520034790039063,
+   "swap_before": 6.38079833984375,
+   "seconds": 2.913206541998079,
+   "finished": true,
+   "reserved": 2.6119384765625
+  },
+  "low 0.125, high 0.25": {
+   "low": 1.480001449584961,
+   "high": 2.960002899169922,
+   "swap_before": 6.2947998046875,
+   "seconds": 2.8750364999868907,
+   "finished": true,
+   "reserved": 2.6119384765625
+  },
+  "low 0.105, high 0.21": {
+   "low": 1.2432012176513672,
+   "high": 2.4864024353027343,
+   "swap_before": 6.208740234375,
+   "finished": false,
+   "error": "MPS backend out of memory (MPS allocated: 2.47 GiB, other allocations: 22.62 MiB, max allowed: 2.49 GiB). Tried to allocate 256.00 KiB on private pool.",
+   "reserved": 2.4908447265625
+  }
+ },
+ "heaps": {
+  "low 0.25, high 0.45": {
+   "low": 2.960002899169922,
+   "high": 5.32800521850586,
+   "swap_before": 5.67376708984375,
+   "seconds": 2.9250445420038886,
+   "finished": true,
+   "reserved": 3.6002197265625,
+   "heaps": 3.578125,
+   "other": 0.026874999999999982
+  },
+  "low 0.2, high 0.45": {
+   "low": 2.3680023193359374,
+   "high": 5.32800521850586,
+   "swap_before": 5.66595458984375,
+   "seconds": 2.8744540000043344,
+   "finished": true,
+   "reserved": 3.6002197265625,
+   "heaps": 3.578125,
+   "other": 0.02703124999999984
+  }
+ }
+}

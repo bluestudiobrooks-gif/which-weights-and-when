@@ -1,0 +1,52 @@
+@page { size: Letter; margin: 24mm 25mm 23mm; @bottom-center { content: counter(page); font: 9pt "Paper Text", serif; color: #3c4048 } }
+* { box-sizing: border-box }
+html { font-size: 10.4pt }
+body { margin: 0; font-family: "Paper Text", "Paper Math", "STIX Two Text", "Times New Roman", serif; line-height: 1.36; color: #15181e; text-align: justify; hyphens: auto; font-variant-numeric: lining-nums }
+p { margin: 0 0 .62em; orphans: 2; widows: 2 }
+h1 { font-size: 18.5pt; line-height: 1.2; text-align: center; font-weight: 700; margin: 1mm 0 4mm; hyphens: none; text-wrap: balance }
+h2 { font-size: 13pt; line-height: 1.25; margin: 5.6mm 0 1.9mm; break-after: avoid; text-align: left; hyphens: none }
+h3 { font-size: 10.9pt; line-height: 1.3; margin: 3.8mm 0 1.2mm; break-after: avoid; text-align: left; hyphens: none }
+.number { margin-right: .5em }
+h2 .number + *, h3 .number + * { margin: 0 }
+a { color: #1d4f91; text-decoration: none }
+.author { text-align: center; margin: 0; font-size: 11pt }
+.affiliation { text-align: center; margin: 0 0 1mm; font-size: 9.8pt; color: #3c4048 }
+.date { text-align: center; margin: 0 0 5mm; font-size: 9.8pt; color: #3c4048 }
+.abstract { margin: 0 9mm 4mm; font-size: 9.7pt; line-height: 1.34 }
+.abstract h2 { font-size: 10.4pt; text-align: center; margin: 0 0 1.2mm }
+code { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: .8em; hyphens: none }
+pre { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 7.6pt; line-height: 1.38; background: #f5f6f8; padding: 2.4mm 3mm; margin: 0 0 3mm; text-align: left; white-space: pre-wrap; break-inside: avoid }
+ul, ol { margin: 0 0 .7em; padding-left: 6mm }
+li { margin: 0 0 .22em }
+figure { margin: 3.6mm 0 4.2mm; break-inside: avoid; text-align: center }
+figure svg { display: block; margin: 0 auto; width: 100%; height: auto }
+figcaption, .caption { font-size: 9pt; line-height: 1.32; margin: 1.6mm 0 0; text-align: justify }
+.table { margin: 3.6mm 0 4.2mm; break-inside: avoid }
+.table .caption { margin: 0 0 1.4mm; break-after: avoid }
+table { border-collapse: collapse; width: 100%; font-size: 8.7pt; line-height: 1.28; text-align: left; font-variant-numeric: lining-nums tabular-nums; hyphens: none }
+thead { border-top: .8pt solid #15181e; border-bottom: .5pt solid #15181e }
+tbody { border-bottom: .8pt solid #15181e }
+th { font-weight: 700; padding: .9mm 2.4mm .9mm 0; vertical-align: bottom }
+td { padding: .55mm 2.4mm .55mm 0; vertical-align: top }
+th.number, td.number { text-align: right; white-space: nowrap; margin: 0 }
+th:last-child, td:last-child { padding-right: 0 }
+tr { break-inside: avoid }
+tr.heading td { font-style: italic; padding-top: 1.4mm }
+.small table { font-size: 8.1pt }
+.notes { font-size: 8.3pt; line-height: 1.3; margin: 1.1mm 0 0; color: #3c4048 }
+.equation { display: flex; align-items: center; margin: 1.8mm 0 2.6mm; break-inside: avoid; break-before: avoid }
+.equation > div { flex: 1; text-align: center }
+.equation > span { width: 10mm; text-align: right }
+math { font-family: "Paper Math", "STIX Two Math", math }
+.references { list-style: none; padding: 0; font-size: 8.9pt; line-height: 1.3; text-align: left; hyphens: none }
+.references li { padding-left: 8mm; text-indent: -8mm; margin: 0 0 .8mm; break-inside: avoid }
+.references span { display: inline-block; width: 8mm; text-indent: 0 }
+.first-appendix { margin-top: 9mm }
+mark { background: #ffe27a }
+.absent { border: .6pt dashed #9aa0ab; padding: 14mm 0; color: #3c4048 }
+sup, sub { line-height: 0; font-size: .72em }
+.footnotes { margin-top: 4mm; border-top: .5pt solid #9aa0ab; padding-top: 1.6mm }
+.footnotes p { font-size: 8.4pt; line-height: 1.3; margin: 0 0 .7mm; text-align: left; hyphens: none }
+
+[id="tab:claims"] th:first-child { width: 50% }
+[id="tab:claims"] th:last-child { width: 15% }

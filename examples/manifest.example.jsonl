@@ -1,0 +1,4 @@
+{"id": 0, "audio": "clips/000.wav", "text": "The words spoken in the first recording.", "session": "room-a"}
+{"id": 1, "audio": "clips/001.wav", "text": "The words spoken in the second recording.", "session": "room-a"}
+{"id": 2, "audio": "clips/002.wav", "text": "A recording that is kept aside to measure progress.", "session": "room-a", "held_out": true}
+{"id": 100, "audio": "clips/000_001.wav", "text": "The words spoken in the first recording. The words spoken in the second recording.", "session": "room-a", "reference": false, "overlaps": [0, 1]}

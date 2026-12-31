@@ -1,0 +1,43 @@
+<h2 id="proofs" class="appendix first-appendix">Bounds and their proofs</h2>
+<p><b>Trained parameters.</b> A LoRA of rank $r$ on a matrix with $n$ rows and $m$ columns has $r(n + m)$ numbers. In a layer of the language models the four matrices are 2,048 × 2,048 (query and output) and 256 × 2,048 (key and value), which with $r = 32$ gives 409,600 numbers; in a layer of the decoder they are 2,048 × 1,024, 256 × 1,024 twice and 1,024 × 2,048, which gives 278,528. The total is $36 \cdot 409,600 + 12 \cdot 278,528 = {{n(lora)}}$.</p>
+<p><b>Storage.</b> A group of 64 weights takes 128 bytes in bf16 and $64 + 2 = 66$ bytes in our format: 33/64 of the space.</p>
+<p><b>Error of a stored weight.</b> In exact arithmetic $|w - sq| \leq s/2$, because $q$ is the integer nearest to $w/s$, and $|q| \leq 127$ because $|w| \leq 127 s$ inside the group, so no value is clipped. The program rounds the scale and then the product to bf16, with relative errors of at most $u = 2^{-8}$ each. The weight that is finally used satisfies</p>
+<eq id=bound>|w - \hat{w}| \leq \frac{s}{2} + (2u + u^2) \, |q| \, s .</eq>
+<p>We checked {@eq:bound} on the {{n(weights["weights"])}} weights stored in 8 bits: {{"none" if weights["weights_over_the_bound"] == 0 else n(weights["weights_over_the_bound"])}} exceeds it.</p>
+<p><b>Loading.</b> Let the matrices be read in order, each with size $f_k$ as it is read and $c_k$ once it is stored. While matrix $k$ is read, the memory in use is $c_1 + \ldots + c_k + f_k$, which is at most the final size plus $\max_k f_k$.</p>
+<p><b>Peak with recomputation.</b> {@eq:peak} is exact for the model it describes: a chain of layers in which each one keeps its input until its own backward pass ends, frees it then, and leaves the gradients of its trained matrices. A simpler bound that does not depend on where the maximum falls is</p>
+<eq id=simple>M \leq F + E + 3T + \sum_{j} x_j + \sum_{j} g_j + \max_{i} w_i ,</eq>
+<p>because each of the two sums in {@eq:peak} is a part of the complete one. The forward pass needs less, since no gradient exists yet.</p>
+<p><b>Recomputing gives the same gradient.</b> Let layer $i$ be a function $f_i$, let $R_i(x)$ be everything its backward pass needs when its input is $x$, and let $P_i(R, \bar{y})$ be that backward pass. Storing keeps $R_i(x_i)$; recomputing keeps $x_i$ and evaluates $R_i(x_i)$ later. By induction from the last layer to the first, both call each $P_i$ with the same arguments, so they return the same gradients. The only hypothesis is that $R_i$ is a function: the same input gives the same result. It holds for exact numbers and for floating-point numbers on a deterministic device. Whether a GPU is one is an experimental question ({@sec:same}).</p>
+<p><b>What a LoRA can learn.</b> The rank of $B A$ is at most $r$, since its columns are combinations of the $r$ columns of $B$. While $B = 0$ the network is the released one.</p>
+
+<h2 id="lean" class="appendix">Lean statements</h2>
+<p>The statements are in the folder <code>lean/</code> of the repository. The first file needs only Lean 4 and the second needs mathlib. {{lean_status()}}</p>
+{{lean_table()}}
+<p>As an example, this is the statement about recomputation. A <code>Step</code> is a layer: <code>run</code> gives its output, <code>interior</code> everything its backward pass needs, and <code>pull</code> is that backward pass.</p>
+<pre>structure Step (X R C P : Type) where
+  run : X → X
+  interior : X → R
+  pull : R → C → C × P
+
+theorem recompute_eq_store (ss : List (Step X R C P)) :
+    ∀ x c, pullRecomputed ss (keepInputs ss x) c = pullStored ss (keepInteriors ss x) c</pre>
+
+<h2 id="attempts" class="appendix">The four attempts</h2>
+<p>These were the first runs, made before the replay existed. They used real utterances, not the inputs of {@sec:setup}, and their notes were taken for ourselves, so they are less precise than the measurements of {@sec:measured}. {@tab:attempts} is included because each failure belongs to a different level.</p>
+{{attempts_table()}}
+<h2 id="smaller" class="appendix">Six designs on a smaller network</h2>
+<p>Two of the designs do not fit comfortably in this computer with the complete network. With a quarter of the layers all of them do, and {@tab:quarter} compares them. The low limit of the allocator was scaled with the network, to 0.04.</p>
+{{quarter_table()}}
+
+<h2 id="allocator" class="appendix">The allocator for Apple GPUs</h2>
+<p>{@tab:limits} gives what the final design reserves with different limits. The rest of this appendix explains it with what we understood from the source code of PyTorch 2.9.1 (files <code>MPSAllocator.h</code>, <code>MPSAllocator.mm</code> and <code>MPSStream.mm</code>).</p>
+{{limits_table()}}
+<p>Tensors live inside large blocks of memory, called heaps. Tensors of up to 1 MiB go to heaps of 8 MiB, those of less than 10 MiB to heaps of 32 MiB, and those of less than 512 MiB to heaps of 1 GiB. When memory is under pressure, that is, above the low limit, a tensor of 10 MiB or more gets a heap of its own size. A tensor that is destroyed returns its buffer to a pool at once, even if the GPU has not finished with it: commands run in the order in which they were issued, so a later command can write on it safely. The buffer is reused for a request that fits in it and wastes at most 32 MiB.</p>
+<p>Giving memory back to the system is slower, because the commands that use the buffer must have finished and the heap must be empty. Above the low limit the allocator collects the buffers that have gone unused for longest and sends pending commands after every operation. The high limit is compared with the size of the heaps, not with that of the tensors. A new heap of 1 GiB can therefore take the total over the limit by itself, and from then on a new buffer is refused even if that heap is almost empty. {{heap_text()}}</p>
+<p>The limits are fractions of the maximum recommended by the driver{{recommended()}} and can be changed with the variables <code>PYTORCH_MPS_LOW_WATERMARK_RATIO</code> and <code>PYTORCH_MPS_HIGH_WATERMARK_RATIO</code>.</p>
+
+<h2 id="settings" class="appendix">Settings and exact sizes</h2>
+<p><b>Training.</b> LoRA with $r = \alpha = 32$, $A$ drawn from the usual uniform distribution and $B = 0$; AdamW with weight decay 0.01; learning rate $2 \cdot 10^{-4}$ with a warm-up of 10 updates and a cosine decay to 10%; gradient norm clipped at 1. Half of the examples carry a reference, another recording of the same session, and the condition of the decoder is dropped with probability 0.1, which is what allows classifier-free guidance when speaking. Diffusion times follow $t = \mathrm{sigmoid}(n - 0.4)$ with $n$ normal. Sequences are padded to a multiple of 16 positions so that few different shapes occur. The seed is 7.</p>
+<p><b>Held-out evaluation.</b> Every utterance is evaluated without a reference and with two references, over three passes of its positions, always with the same noise, times and references. A change in the loss is therefore a change in the model.</p>
+{{census_table()}}

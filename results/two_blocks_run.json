@@ -1,0 +1,70 @@
+{
+ "about": "The first run of the case study, repeated with adapters only in the residual model and the diffusion decoder: same recordings, initial values, noise and order. Aggregates only; recordings and learned weights are not released.",
+ "units": {
+  "memory": "GiB",
+  "time": "minutes"
+ },
+ "blocks": [
+  "residual_lm",
+  "feat_decoder"
+ ],
+ "steps": 240,
+ "utterances_per_step": 2,
+ "lr": 0.0002,
+ "rank": 32,
+ "seed": 7,
+ "trainable": 6619136,
+ "limits": {
+  "low": 0.15,
+  "high": 0.45
+ },
+ "minutes": 19.1,
+ "peak_reserved": 2.6914215087890625,
+ "peak_footprint": 3.9737877249717712,
+ "swap_before": 5.62689208984375,
+ "swap_after": 5.57763671875,
+ "held_out": [
+  {
+   "step": 0,
+   "flow": 1.001800611615181,
+   "flow_with_reference": 0.9941519498825073,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 40,
+   "flow": 0.9843941479921341,
+   "flow_with_reference": 0.9825232625007629,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 80,
+   "flow": 0.970437154173851,
+   "flow_with_reference": 0.9758265689015388,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 120,
+   "flow": 0.9642847627401352,
+   "flow_with_reference": 0.9723214879631996,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 160,
+   "flow": 0.9619650393724442,
+   "flow_with_reference": 0.9713940322399139,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 200,
+   "flow": 0.9603720009326935,
+   "flow_with_reference": 0.9700351431965828,
+   "stop": 0.13588930242500888
+  },
+  {
+   "step": 240,
+   "flow": 0.9595390260219574,
+   "flow_with_reference": 0.9697542935609818,
+   "stop": 0.13588930242500888
+  }
+ ]
+}
